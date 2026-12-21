@@ -8,6 +8,7 @@ const normalize = (p) => ({
   showResetTime: p?.showResetTime === true,
   showLeft: p?.showLeft === true,
   showBars: p?.showBars !== false,
+  showForecast: p?.showForecast !== false,
   otherMachines: p?.otherMachines === true,
   markAccount: p?.markAccount !== false,
   sessionOnBar: listOf(p, "sessionOnBar"),
@@ -59,6 +60,11 @@ export function toggleShowResetTime(prefs) {
 
 export function toggleShowLeft(prefs) {
   return { ...normalize(prefs), showLeft: !prefs.showLeft };
+}
+
+export function toggleShowForecast(prefs) {
+  const n = normalize(prefs);
+  return { ...n, showForecast: !n.showForecast };
 }
 
 export function toggleShowBars(prefs) {

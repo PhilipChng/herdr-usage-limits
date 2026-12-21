@@ -1,4 +1,4 @@
-import { timeLeft, level, pace, ago, tokens } from "./format.js";
+import { timeLeft, level, pace, ago, tokens, forecast } from "./format.js";
 import { isShown, inPanel, inPanelWindow, isFolded, spendOnBar, effectivePrefs } from "./prefs.js";
 import { PROVIDERS } from "../providers/index.js";
 
@@ -48,9 +48,14 @@ function tickHint(percent, p, showLeft) {
   return `Tick: ${Math.round(p.elapsed * 100)}% of the time has passed.\nYou've used ${percent}%, so ${VERDICT[p.verdict]}.`;
 }
 
-function cardRow(w, now, showLeft = false) {
+const forecastDetail = (w, asOf, now, show) => {
+  const f = show ? forecast(w, asOf, now) : null;
+  return f ? { detail: f.text, detailLevel: f.warn ? "warn" : null } : { detail: "", detailLevel: null };
+};
+
+function cardRow(w, now, showLeft = false, asOf = null, showForecast = false) {
   if (passed(w, now)) {
-    return { id: w.id, long: w.long, percent: NO_READING, level: "ok", fill: 0, tick: null, hint: null, left: "", detail: "reset, waiting for a new reading" };
+    return { id: w.id, long: w.long, percent: NO_READING, level: "ok", fill: 0, tick: null, hint: null, left: "", detail: "reset, waiting for a new reading", detailLevel: null };
   }
   const p = pace(w, now);
   const percent = shownPercent(w.percent, showLeft);
@@ -63,7 +68,7 @@ function cardRow(w, now, showLeft = false) {
     tick: shownTick(p?.elapsed ?? null, showLeft),
     hint: tickHint(w.percent, p, showLeft),
     left: w.resetsAt != null ? timeLeft(w.resetsAt - now) : "",
-    detail: "",
+    ...forecastDetail(w, asOf, now, showForecast),
   };
 }
 
@@ -134,17 +139,19 @@ const planOf = (report) => (report?.status === "ok" && report.plan ? capitalized
 
 function limitsGroup(p, st, now, prefs) {
   const { report = null, lastGood = null } = st ?? {};
-  const windows = ((report?.status === "ok" ? report.windows : lastGood?.windows) ?? []).filter((w) => inPanelWindow(prefs, p.id, w.id));
+  const source = report?.status === "ok" ? report : lastGood;
+  const windows = (source?.windows ?? []).filter((w) => inPanelWindow(prefs, p.id, w.id));
+  const row = (w) => cardRow(w, now, prefs.showLeft, source?.observedAt ?? null, prefs.showForecast);
   const closest = tightest(windows, now);
   const plan = planOf(report);
   return {
     providerId: p.id, name: p.name, icon: p.icon,
     plan,
     ...(report ? readingStatus(report, lastGood, now) : LOADING),
-    rows: report ? windows.map((w) => cardRow(w, now, prefs.showLeft)) : [],
+    rows: report ? windows.map(row) : [],
     kind: "limits",
     folded: isFolded(prefs, p.id),
-    summary: report && closest ? cardRow(closest, now, prefs.showLeft) : null,
+    summary: report && closest ? row(closest) : null,
     foldedLabel: foldedLabel(p.name, plan, closest),
   };
 }

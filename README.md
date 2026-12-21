@@ -126,6 +126,7 @@ remembered across restarts.
 - **OpenCode and Pi** put today's tokens on the bar: `today 240k`. They're off the bar by default, unless no provider with limits has any numbers; then they're on.
 - **Always show time to reset** adds the time to every limit, green ones too.
 - **Show percent left** shows what's left instead of what's used: `94%` left rather than `6%` used. The bar drains instead of filling, and the tick moves to the time still left, so a bar shorter than its tick is running out too fast. Colors still warn by what's used.
+- **Show run-out estimate** is on by default: under each limit in the panel, when it runs out at your pace so far. The pace is the window's own average since it opened, nights and idle hours included, so no history is kept. If that's before the reset, `Runs out in 1d 4h` in amber; otherwise how much time you have to spare (`2d 9h to spare`), `On pace` within 3 points of an even pace, or `Lasts until reset`. Nothing shows in the first 5% of a window, or when a limit is untouched or used up.
 - **Show bars** keeps a bar beside each limit. Untick it for numbers only.
 - **Mark the account this session uses** shows only with two Claude accounts or more, on by default. Untick it to drop the dot and "this session" when your Claude Code statusline already says which account it runs on.
 - **This session** puts the numbers on the bar: `ctx` for context, then calls and compactions, each with its icon.

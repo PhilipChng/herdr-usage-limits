@@ -14,6 +14,7 @@ import { BAR_PREFS, DENSITY_WIDTHS, extraScenarios, scenarios, NOW as SNAP_NOW }
 
 const NOW = Date.UTC(2026, 10, 4, 8, 0, 0) / 1000;
 const W = (o) => ({ id: "x", short: "wk", long: "Weekly", percent: 50, resetsAt: NOW + 58 * 3600, durationSec: 604800, ...o });
+const NO_FORECAST = livePrefs({ showForecast: false });
 
 test("ok segment: percent only, fill and tick", () => {
   const s = segmentView(W(), NOW);
@@ -180,7 +181,7 @@ test("cardModel: a provider's plan, age and one row per window", () => {
 
 test("cardModel: a row carries percent, level, bar and time left, on one line", () => {
   const report = { status: "ok", plan: "max", observedAt: NOW, source: "x", windows: [W({ percent: 74, resetsAt: NOW + 58 * 3600 })] };
-  const r = cardModel({ claude: { report, lastGood: report, installed: true } }, NOW, [claude]).groups[0].rows[0];
+  const r = cardModel({ claude: { report, lastGood: report, installed: true } }, NOW, [claude], NO_FORECAST).groups[0].rows[0];
   assert.deepEqual([r.percent, r.level, r.fill], ["74%", "warn", 0.74]);
   assert.ok(Math.abs(r.tick - 0.6548) < 0.001);
   assert.equal(r.left, "2d 10h");
@@ -308,7 +309,8 @@ const GONE = { report: null, lastGood: null, installed: false };
 const strip = (m) => {
   const { arrows, ...rest } = m;
   assert.equal(typeof arrows, "boolean");
-  return { ...rest, groups: rest.groups.map(({ kind, folded, summary, foldedLabel, ...g }) => (assert.equal(kind, "limits"), assert.equal(folded, false), g)) };
+  const row = ({ detailLevel, ...r }) => (assert.equal(detailLevel, null), r);
+  return { ...rest, groups: rest.groups.map(({ kind, folded, summary, foldedLabel, ...g }) => (assert.equal(kind, "limits"), assert.equal(folded, false), { ...g, rows: g.rows.map(row) })) };
 };
 
 test("spendReport: ok, no windows, today and week", () => {
@@ -331,7 +333,7 @@ test("card: default prefs give today's groups, plus kind/folded/summary", () => 
   const before = JSON.parse(readFileSync(join(HERE, "fixtures", "view-before.json"), "utf8"));
   for (const [name, mk] of Object.entries(scenarios)) {
     for (const providers of [[claude, codex], WITH_SPEND, PROVIDERS]) {
-      assert.deepEqual(strip(cardModel(mk(), SNAP_NOW, providers)), before[name].card, `${name} card, ${providers.length} providers`);
+      assert.deepEqual(strip(cardModel(mk(), SNAP_NOW, providers, NO_FORECAST)), before[name].card, `${name} card, ${providers.length} providers`);
       assert.deepEqual(barModel(mk(), DEFAULTS, SNAP_NOW, providers), before[name].bar, `${name} bar, ${providers.length} providers`);
     }
   }
@@ -506,7 +508,7 @@ test("card and bar: OpenCode and Pi not installed (the state after their first f
   const before = JSON.parse(readFileSync(join(HERE, "fixtures", "view-before.json"), "utf8"));
   for (const [name, mk] of Object.entries(scenarios)) {
     const st = { ...mk(), opencode: GONE, pi: GONE };
-    const card = cardModel(st, SNAP_NOW, PROVIDERS);
+    const card = cardModel(st, SNAP_NOW, PROVIDERS, NO_FORECAST);
     assert.equal(card.arrows, false, name);
     assert.deepEqual(strip(card), before[name].card, `${name} card`);
     assert.deepEqual(barModel(st, DEFAULTS, SNAP_NOW, PROVIDERS), before[name].bar, `${name} bar`);
@@ -519,7 +521,7 @@ test("card, bar and density: a passed reset, tight windows and bar prefs give wh
   for (const [name, mk] of Object.entries(extraScenarios)) {
     for (const [pname, raw] of Object.entries(BAR_PREFS)) {
       const want = before[name][pname];
-      const prefs = livePrefs(raw, undefined);
+      const prefs = livePrefs({ ...raw, showForecast: false }, undefined);
       for (const extra of [{}, { opencode: GONE, pi: GONE }]) {
         for (const providers of [[claude, codex], PROVIDERS]) {
           const at = `${name}, ${pname}, ${providers.length} providers${extra.pi ? ", spend not installed" : ""}`;

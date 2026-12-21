@@ -501,6 +501,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -719,6 +739,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -936,6 +976,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -1559,6 +1619,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -6009,6 +6089,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -6227,6 +6327,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -6444,6 +6564,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -7067,6 +7207,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -10475,6 +10635,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -10693,6 +10873,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -10910,6 +11110,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -11533,6 +11753,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -14941,6 +15181,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -15159,6 +15419,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -15376,6 +15656,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -15999,6 +16299,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -18521,6 +18841,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -18739,6 +19079,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -18956,6 +19316,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -19579,6 +19959,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -22101,6 +22501,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -22319,6 +22739,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -22536,6 +22976,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -23159,6 +23619,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -25681,6 +26161,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -25899,6 +26399,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -26116,6 +26636,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -26739,6 +27279,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -32282,6 +32842,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -37151,6 +37822,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -38196,6 +38978,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [],
@@ -41912,6 +42695,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -42925,6 +43819,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [],
@@ -46641,6 +47536,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -47745,6 +48751,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -51463,6 +52470,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -52618,6 +53736,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -56337,6 +57456,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -57543,6 +58773,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -61232,6 +62463,117 @@
              ],
              "children": [
               "Show percent left"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
              ]
             }
            ]
@@ -66131,6 +67473,117 @@
              ],
              "children": [
               "Show percent left"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
              ]
             }
            ]
@@ -71666,6 +73119,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -72872,6 +74436,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -76592,6 +78157,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -77798,6 +79474,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -81518,6 +83195,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -82840,6 +84628,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -86562,6 +88351,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -87884,6 +89784,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -91608,6 +93509,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -92930,6 +94942,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -92961,6 +94974,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -96685,6 +98699,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -98007,6 +100132,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -98711,6 +100837,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -98928,6 +101074,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -99551,6 +101717,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -101349,6 +103535,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -101381,6 +103568,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -105105,6 +107293,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -107099,6 +109398,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -107317,6 +109636,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -107534,6 +109873,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -108157,6 +110516,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -109955,6 +112334,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -111256,6 +113636,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               }
@@ -113053,6 +115453,7 @@
       "showResetTime": true,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -114355,6 +116756,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -117423,6 +119844,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               }
@@ -120489,6 +122930,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -124855,6 +127316,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -129554,6 +132035,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [],
@@ -131608,6 +134090,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -132890,6 +135483,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -133108,6 +135721,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -133325,6 +135958,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -133948,6 +136601,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -138285,6 +140958,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -138503,6 +141196,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -138720,6 +141433,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -139343,6 +142076,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -142752,6 +145505,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -142970,6 +145743,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -143187,6 +145980,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -143810,6 +146623,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -147182,6 +150015,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -147400,6 +150253,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -147617,6 +150490,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -148240,6 +151133,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -151786,6 +154699,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -152004,6 +154937,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -152221,6 +155174,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -152844,6 +155817,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -156281,6 +159274,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -156499,6 +159512,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -156716,6 +159749,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -157339,6 +160392,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -162059,6 +165132,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -164965,6 +168149,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -167687,6 +170982,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -168447,6 +171853,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": false,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [],
@@ -172959,6 +176366,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -176060,6 +179578,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -177046,6 +180675,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [
@@ -177564,6 +181194,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -177782,6 +181432,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -177999,6 +181669,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -178405,6 +182095,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -178623,6 +182333,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -178840,6 +182570,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -179463,6 +183213,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -184963,6 +188733,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -185181,6 +188971,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -185398,6 +189208,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -185829,6 +189659,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -186047,6 +189897,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -186264,6 +190134,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -186887,6 +190777,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -190869,6 +194779,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -191087,6 +195017,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -191304,6 +195254,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -191735,6 +195705,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -191953,6 +195943,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -192170,6 +196180,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -192793,6 +196823,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -196775,6 +200825,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -196993,6 +201063,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -197210,6 +201300,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -197641,6 +201751,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -197859,6 +201989,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -198076,6 +202226,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -198699,6 +202869,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -201450,6 +205640,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -201668,6 +205878,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -201885,6 +206115,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -202316,6 +206566,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -202534,6 +206804,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -202751,6 +207041,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -203374,6 +207684,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -206125,6 +210455,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -206343,6 +210693,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -206560,6 +210930,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -206991,6 +211381,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -207209,6 +211619,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -207426,6 +211856,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -208049,6 +212499,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -214706,6 +219176,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -216711,6 +221292,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -216929,6 +221530,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -217146,6 +221767,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -217577,6 +222218,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -217795,6 +222456,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -218012,6 +222693,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -218635,6 +223336,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -220710,6 +225431,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [],
@@ -225334,6 +230056,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -227339,6 +232172,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -227557,6 +232410,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -227774,6 +232647,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -228180,6 +233073,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -228398,6 +233311,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -228615,6 +233548,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -229238,6 +234191,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -231291,6 +236264,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": false,
       "sessionOnBar": [],
@@ -231807,6 +236781,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -232025,6 +237019,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -232242,6 +237256,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -232865,6 +237899,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -237251,6 +242305,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -237469,6 +242543,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -237686,6 +242780,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -238309,6 +243423,26 @@
                     "1d 21h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -241678,6 +246812,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -241896,6 +247050,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -242113,6 +247287,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -242737,6 +247931,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               }
@@ -243360,6 +248574,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.done"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Runs out in 1d 6h"
+                 ]
                 }
                ]
               },
@@ -243795,6 +249029,26 @@
                     "2d 0h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -248739,6 +253993,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -248957,6 +254231,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -249174,6 +254468,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -249798,6 +255112,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               }
@@ -250421,6 +255755,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.done"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Runs out in 1d 6h"
+                 ]
                 }
                ]
               },
@@ -250856,6 +256210,26 @@
                     "2d 0h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -254440,6 +259814,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               },
@@ -254658,6 +260052,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "1d 6h to spare"
+                 ]
                 }
                ]
               },
@@ -254875,6 +260289,26 @@
                     "2d 5h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -255499,6 +260933,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
+                 ]
                 }
                ]
               }
@@ -256122,6 +261576,26 @@
                    ]
                   }
                  ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.done"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Runs out in 1d 6h"
+                 ]
                 }
                ]
               },
@@ -256557,6 +262031,26 @@
                     "2d 0h"
                    ]
                   }
+                 ]
+                },
+                {
+                 "kind": "div",
+                 "args": [],
+                 "style": [
+                  [
+                   "text_color",
+                   "theme.dim"
+                  ],
+                  [
+                   "text_size",
+                   11
+                  ],
+                  [
+                   "truncate"
+                  ]
+                 ],
+                 "children": [
+                  "Lasts until reset"
                  ]
                 }
                ]
@@ -264170,6 +269664,117 @@
              ],
              "children": [
               "Show percent left"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
              ]
             }
            ]
@@ -271171,6 +276776,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -273739,6 +279455,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [],
@@ -278311,6 +284028,117 @@
             ],
             [
              "id",
+             "opt-forecast"
+            ],
+            [
+             "items_center"
+            ],
+            [
+             "on_click",
+             "fn"
+            ],
+            [
+             "pl",
+             0
+            ],
+            [
+             "py",
+             3
+            ],
+            [
+             "rounded",
+             4
+            ]
+           ],
+           "children": [
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "bg",
+               "theme.accent"
+              ],
+              [
+               "border",
+               1
+              ],
+              [
+               "border_color",
+               "theme.accent"
+              ],
+              [
+               "flex"
+              ],
+              [
+               "items_center"
+              ],
+              [
+               "justify_center"
+              ],
+              [
+               "rounded",
+               3
+              ],
+              [
+               "size",
+               13
+              ],
+              [
+               "text_color",
+               "theme.accent_foreground"
+              ],
+              [
+               "text_size",
+               9
+              ]
+             ],
+             "children": [
+              "✓"
+             ]
+            },
+            {
+             "kind": "div",
+             "args": [],
+             "style": [
+              [
+               "text_color",
+               "theme.foreground"
+              ]
+             ],
+             "children": [
+              "Show run-out estimate"
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "h_flex",
+           "args": [],
+           "style": [
+            [
+             "cursor_pointer"
+            ],
+            [
+             "gap",
+             8
+            ],
+            [
+             "hover",
+             {
+              "kind": "style",
+              "args": [],
+              "style": [
+               [
+                "bg",
+                "theme.hover"
+               ]
+              ],
+              "children": []
+             }
+            ],
+            [
+             "id",
              "opt-bars"
             ],
             [
@@ -280579,6 +286407,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [],
@@ -280599,6 +286428,7 @@
       "showResetTime": false,
       "showLeft": false,
       "showBars": true,
+      "showForecast": true,
       "otherMachines": false,
       "markAccount": true,
       "sessionOnBar": [],

@@ -17,7 +17,7 @@ function cardRow(r, providerId, t) {
       .child(usageBar(PANEL_BAR_W, r.fill, r.tick, levelColor(r.level, t), t))
       .child(numberCell(PERCENT_COLUMN_W, r.percent).text_color(limitNumberColor(r.level, r.percent, t)))
       .child(numberCell(LEFT_COLUMN_W, r.left).text_size(11).text_color(t.dim)))
-    .when(r.detail !== "", (e) => e.child(div().text_size(11).text_color(t.dim).truncate().child(r.detail)));
+    .when(r.detail !== "", (e) => e.child(div().text_size(11).text_color(r.detailLevel ? levelColor(r.detailLevel, t) : t.dim).truncate().child(r.detail)));
 }
 
 function groupBody(g, t) {

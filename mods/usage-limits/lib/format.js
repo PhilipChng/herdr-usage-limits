@@ -37,6 +37,27 @@ export function pace(w, now) {
   return { elapsed, verdict: verdict(w.percent, elapsed * 100) };
 }
 
+const FORECAST_MIN_ELAPSED = 0.05;
+const ON_PACE_POINTS = 3;
+
+function runOut(w, asOf) {
+  if (w.resetsAt == null || !w.durationSec || asOf == null) return null;
+  const untilReset = w.resetsAt - asOf;
+  if (untilReset <= 0 || untilReset > w.durationSec) return null;
+  const elapsed = w.durationSec - untilReset;
+  if (elapsed < w.durationSec * FORECAST_MIN_ELAPSED || w.percent <= 0 || w.percent >= 100) return null;
+  return { at: asOf + ((100 - w.percent) * elapsed) / w.percent, reserve: (elapsed / w.durationSec) * 100 - w.percent };
+}
+
+export function forecast(w, asOf, now) {
+  const r = runOut(w, asOf);
+  if (!r) return null;
+  if (r.at < w.resetsAt) return { text: `Runs out in ${timeLeft(Math.round(r.at - now))}`, warn: true };
+  if (r.reserve < ON_PACE_POINTS) return { text: "On pace", warn: false };
+  const spare = Math.round((r.reserve / 100) * w.durationSec);
+  return { text: spare < w.resetsAt - now ? `${timeLeft(spare)} to spare` : "Lasts until reset", warn: false };
+}
+
 export function ago(epoch, now) {
   const s = Math.max(0, now - epoch);
   if (s < 90) return "just now";
