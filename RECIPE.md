@@ -91,20 +91,15 @@ key and, when there is none, OpenCode's own sign-in.
   focused session runs on adds, after the badge, a 6px `accent` dot and
   `this session` (10.5px `accent`), 4px apart, unless "Mark the account this
   session uses" is unticked. Each is its own row in the settings.
-- With "Show run-out estimate" ticked (on by default), each panel row has
-  under it, 11px, starting under the bar and running to the right edge: the run-out time at the
-  window's average pace since it opened (used percent over time since reset
-  minus duration), paced from the reading's `observedAt` and counted down to
-  now. Before the reset, the row's time is the run-out time (above) and this
-  line says when it resets: `↻ resets in 5d 0h`, `dim`. Otherwise, `dim`: the
-  reserve (share of time passed minus share used) as time,
-  `2d 9h to spare`; `On pace` under 3 points; `Lasts until reset` when the spare
-  time is longer than the time to reset. Nothing in the first 5% of a window,
-  at 0% or 100% used, without a reset or duration, once the run-out time has
-  passed, or while the provider's report isn't ok or is stale (its last good
-  reading is shown, but its pace is out of date); then the time is the reset.
-  A folded line shows its tightest window's time, run-out or reset, and no
-  line under it.
+- With "Show run-out estimate" ticked (on by default), a panel row's time is
+  the run-out time when the window runs out before its reset, at its average
+  pace since it opened (used percent over time since reset minus duration),
+  paced from the reading's `observedAt` and counted down to now. Nothing else
+  is added: no line under the row. The time stays the reset in the first 5% of
+  a window, at 0% or 100% used, without a reset or duration, once the run-out
+  time has passed, and while the provider's report isn't ok or is stale (its
+  last good reading is shown, but its pace is out of date). A folded line
+  shows its tightest window's time, run-out or reset.
 - Bar: with "Run-out warning on the bar" ticked (on by default), a limit
   that runs out before its reset, by the same estimate and under the same
   conditions as the panel's, shows its run-out time as its one time (above);

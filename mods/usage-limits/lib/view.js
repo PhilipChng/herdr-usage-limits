@@ -1,4 +1,4 @@
-import { timeLeft, level, pace, ago, tokens, forecast, nextTime } from "./format.js";
+import { level, pace, ago, tokens, runsOutIn, nextTime } from "./format.js";
 import { isShown, inPanel, inPanelWindow, isFolded, spendOnBar, effectivePrefs } from "./prefs.js";
 import { PROVIDERS } from "../providers/index.js";
 
@@ -23,7 +23,7 @@ export function segmentView(w, now, showResetTime = false, showLeft = false, asO
     return { id: w.id, short: w.short, text: NO_READING, level: "ok", fill: 0, tick: null, expired: true, time: null, timeShown: false, timeBrief: false };
   }
   const lv = level(w.percent);
-  const time = nextTime(w, now, asOf != null ? forecast(w, asOf, now) : null);
+  const time = nextTime(w, now, asOf != null ? runsOutIn(w, asOf, now) : null);
   const urgent = time != null && (lv !== "ok" || time.icon === "runs-out");
   const percent = shownPercent(w.percent, showLeft);
   return {
@@ -50,19 +50,11 @@ function tickHint(percent, p, showLeft) {
   return `Tick: ${Math.round(p.elapsed * 100)}% of the time has passed.\nYou've used ${percent}%, so ${VERDICT[p.verdict]}.`;
 }
 
-const LASTING = { pace: () => "On pace", spare: (f) => `${timeLeft(f.sec)} to spare`, lasts: () => "Lasts until reset" };
-
-function forecastDetail(w, now, f) {
-  if (f?.kind === "out") return { detail: `resets in ${timeLeft(w.resetsAt - now)}`, detailIcon: "resets" };
-  return { detail: f ? LASTING[f.kind](f) : "", detailIcon: null };
-}
-
 function cardRow(w, now, showLeft = false, asOf = null, showForecast = false) {
   if (passed(w, now)) {
-    return { id: w.id, long: w.long, percent: NO_READING, level: "ok", fill: 0, tick: null, hint: null, left: "", leftIcon: null, leftLevel: null, detail: "reset, waiting for a new reading", detailIcon: null };
+    return { id: w.id, long: w.long, percent: NO_READING, level: "ok", fill: 0, tick: null, hint: null, left: "", leftIcon: null, leftLevel: null, detail: "reset, waiting for a new reading" };
   }
-  const f = showForecast ? forecast(w, asOf, now) : null;
-  const time = nextTime(w, now, f);
+  const time = nextTime(w, now, showForecast ? runsOutIn(w, asOf, now) : null);
   const p = pace(w, now);
   const percent = shownPercent(w.percent, showLeft);
   return {
@@ -76,7 +68,7 @@ function cardRow(w, now, showLeft = false, asOf = null, showForecast = false) {
     left: time?.text ?? "",
     leftIcon: time?.icon ?? null,
     leftLevel: time?.level ?? null,
-    ...forecastDetail(w, now, f),
+    detail: "",
   };
 }
 
@@ -131,7 +123,7 @@ function spendGroup(p, st, now) {
 
 const LOADING = { status: "loading…", failed: false, dim: false, age: null };
 
-const FOLDED_ROOM_W = 121;
+const FOLDED_ROOM_W = 109;
 const NAME_CHAR_W = 7.5;
 const PLAN_CHAR_W = 6;
 const PLAN_PAD_W = 16;

@@ -318,7 +318,7 @@ const stripBar = (m) => ({ ...m, groups: m.groups.map((g) => ({ ...g, segments: 
 const strip = (m) => {
   const { arrows, ...rest } = m;
   assert.equal(typeof arrows, "boolean");
-  const row = ({ detailIcon, leftIcon, leftLevel, ...r }) => (assert.deepEqual([detailIcon, leftLevel, leftIcon], [null, null, r.left ? "resets" : null]), r);
+  const row = ({ leftIcon, leftLevel, ...r }) => (assert.deepEqual([leftLevel, leftIcon], [null, r.left ? "resets" : null]), r);
   return { ...rest, groups: rest.groups.map(({ kind, folded, summary, foldedLabel, ...g }) => (assert.equal(kind, "limits"), assert.equal(folded, false), { ...g, rows: g.rows.map(row) })) };
 };
 
@@ -362,9 +362,9 @@ test("card: a folded group names its tightest window in full when it fits beside
     return cardModel(st, NOW, [p], { ...DEFAULTS, folded: ["x"] }).groups[0].foldedLabel;
   };
   const fiveHour = makeWindow({ id: "5h", short: "5h", long: "5-hour", percent: 80, resetsAt: NOW + 600, durationSec: 18000 });
-  assert.equal(folded("Claude", "max", fiveHour), "5-hour");
-  assert.equal(folded("Codex", "plus", fiveHour), "5-hour");
-  assert.equal(folded("OpenCode Go", null, { ...fiveHour, long: "Weekly" }), "Weekly");
+  assert.equal(folded("Claude", null, fiveHour), "5-hour");
+  assert.equal(folded("Pi", "pro", { ...fiveHour, long: "Weekly" }), "Weekly");
+  assert.equal(folded("Claude", "max", fiveHour), "5h");
   assert.equal(folded("Antigravity", "pro", fiveHour), "5h");
 });
 

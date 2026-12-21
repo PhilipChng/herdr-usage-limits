@@ -9,12 +9,6 @@ const THIS_SESSION = "this session";
 const thisSession = (folded, t) => h_flex().gap(4).items_center().flex_none().text_size(10.5).text_color(t.accent)
   .child(activeAccountDot(t)).when(!folded, (e) => e.child(THIS_SESSION));
 
-const DETAIL_W = PANEL_BAR_W + 8 + PERCENT_COLUMN_W + 8 + LEFT_COLUMN_W;
-
-const detailLine = (r, t) => h_flex()
-  .child(div().flex_1())
-  .child(h_flex().w(DETAIL_W).flex_none().text_size(11).child(timeCell(r.detailIcon, r.detail, t.dim)));
-
 const leftCell = (r, t) => div().w(LEFT_COLUMN_W).flex_none().flex().justify_end().text_size(11)
   .child(timeCell(r.leftIcon, r.left, r.leftLevel ? levelColor(r.leftLevel, t) : t.dim));
 
@@ -26,7 +20,7 @@ function cardRow(r, providerId, t) {
       .child(usageBar(PANEL_BAR_W, r.fill, r.tick, levelColor(r.level, t), t))
       .child(numberCell(PERCENT_COLUMN_W, r.percent).text_color(limitNumberColor(r.level, r.percent, t)))
       .child(leftCell(r, t)))
-    .when(r.detail !== "", (e) => e.child(detailLine(r, t)));
+    .when(r.detail !== "", (e) => e.child(div().text_size(11).text_color(t.dim).truncate().child(r.detail)));
 }
 
 function groupBody(g, t) {

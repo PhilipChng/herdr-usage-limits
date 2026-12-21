@@ -38,7 +38,6 @@ export function pace(w, now) {
 }
 
 const FORECAST_MIN_ELAPSED = 0.05;
-const ON_PACE_POINTS = 3;
 
 function runOut(w, asOf) {
   if (w.resetsAt == null || !w.durationSec || asOf == null) return null;
@@ -46,22 +45,18 @@ function runOut(w, asOf) {
   if (untilReset <= 0 || untilReset > w.durationSec) return null;
   const elapsed = w.durationSec - untilReset;
   if (elapsed < w.durationSec * FORECAST_MIN_ELAPSED || w.percent <= 0 || w.percent >= 100) return null;
-  return { at: asOf + ((100 - w.percent) * elapsed) / w.percent, reserve: (elapsed / w.durationSec) * 100 - w.percent };
+  return asOf + ((100 - w.percent) * elapsed) / w.percent;
 }
 
-export function forecast(w, asOf, now) {
-  const r = runOut(w, asOf);
-  if (!r) return null;
-  if (r.at < w.resetsAt) return r.at > now ? { kind: "out", sec: Math.round(r.at - now) } : null;
-  if (r.reserve < ON_PACE_POINTS) return { kind: "pace" };
-  const spare = Math.round((r.reserve / 100) * w.durationSec);
-  return spare < w.resetsAt - now ? { kind: "spare", sec: spare } : { kind: "lasts" };
+export function runsOutIn(w, asOf, now) {
+  const at = runOut(w, asOf);
+  return at != null && at < w.resetsAt && at > now ? Math.round(at - now) : null;
 }
 
 const HOT_RUN_OUT_S = 3600;
 
-export function nextTime(w, now, f) {
-  if (f?.kind === "out") return { icon: "runs-out", text: timeLeft(f.sec), brief: timeLeft(f.sec).split(" ")[0], level: f.sec < HOT_RUN_OUT_S ? "hot" : "warn" };
+export function nextTime(w, now, outIn) {
+  if (outIn != null) return { icon: "runs-out", text: timeLeft(outIn), brief: timeLeft(outIn).split(" ")[0], level: outIn < HOT_RUN_OUT_S ? "hot" : "warn" };
   if (w.resetsAt == null) return null;
   const text = timeLeft(w.resetsAt - now);
   return { icon: "resets", text, brief: text, level: null };
