@@ -85,7 +85,7 @@ key and, when there is none, OpenCode's own sign-in.
   `this session` (10.5px `accent`), 4px apart, unless "Mark the account this
   session uses" is unticked. Each is its own row in the settings.
 - With "Show run-out estimate" ticked (on by default), each panel row has
-  under it, 11px: the run-out time at the
+  under it, 11px, starting under the bar and running to the right edge: the run-out time at the
   window's average pace since it opened (used percent over time since reset
   minus duration), paced from the reading's `observedAt` and counted down to
   now. Before the reset: `Runs out in 1d 4h` in the warn color. Otherwise,
@@ -96,6 +96,11 @@ key and, when there is none, OpenCode's own sign-in.
   passed, or while the provider's report isn't ok or is stale (its last good
   reading is shown, but its pace is out of date). A folded line shows only a
   `Runs out` warning, under it, for its tightest window.
+- Bar: with "Run-out warning on the bar" ticked (on by default), a limit
+  that runs out before its reset, by the same estimate and under the same
+  conditions as the panel's, adds `out 12h` (its largest unit only), 10.5px in
+  the warn color, after its number, at every density but the briefest; its
+  width counts when the density is chosen.
 - A window whose panel box is unticked leaves the panel, rows and folded line
   alike; the folded line is then the tightest of the windows left. It stays on
   the bar unless its bar box is unticked too.
@@ -116,7 +121,7 @@ key and, when there is none, OpenCode's own sign-in.
   left and a panel box at the right end; for
   OpenCode and Pi the left box is "today's tokens on the bar"; "Always show
   time to reset" (off by default); "Show percent left" (off by default); "Show run-out estimate" (on by
-  default);
+  default); "Run-out warning on the bar" (on by default);
   "Show bars" (on by default, off leaves
   numbers only); "Read agents on other machines" (off by default); with two
   Claude accounts or more, "Mark the account this session uses" (on by
@@ -402,6 +407,7 @@ key and, when there is none, OpenCode's own sign-in.
   `offBarByDefault`, opt-in like session numbers on the bar. `showResetTime`:
   every window shows its time to reset, not only amber and red ones.
   `showForecast` (on unless saved `false`): panel rows show the run-out estimate.
+  `runOutOnBar` (on unless saved `false`): the bar warns of a limit running out.
   `showLeft`: limits show the percent left, with the fill and tick turned
   around to match; levels and the tightest window still use the percent used.
 

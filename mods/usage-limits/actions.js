@@ -3,7 +3,7 @@ import { PANEL_CLOSE_DELAY_MS } from "./lib/mod.js";
 import { KEY_BINDINGS } from "./lib/session-binding.js";
 import { closedSinceLeft, hoveredAfter, panelOnEnter } from "./lib/view.js";
 import { spendBarOn } from "./lib/settings.js";
-import { toggleFolded, toggleMarkAccount, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleShowBars, toggleShowForecast, toggleOtherMachines, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "./lib/prefs.js";
+import { toggleFolded, toggleMarkAccount, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleShowBars, toggleShowForecast, toggleRunOutOnBar, toggleOtherMachines, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "./lib/prefs.js";
 
 export const KEY_STATE = "usage-limits.state";
 export const KEY_PREFS = "usage-limits.prefs";
@@ -105,6 +105,7 @@ function prefsActions(view) {
     toggleLeft: () => save(toggleShowLeft),
     toggleBars: () => save(toggleShowBars),
     toggleForecast: () => save(toggleShowForecast),
+    toggleRunOutBar: () => save(toggleRunOutOnBar),
     toggleOtherMachines: () => save(toggleOtherMachines),
     toggleMarkAccount: () => save(toggleMarkAccount),
     toggleOnBar: (row) => save((p) => toggleOnBar(p, row)),

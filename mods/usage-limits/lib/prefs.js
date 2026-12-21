@@ -9,6 +9,7 @@ const normalize = (p) => ({
   showLeft: p?.showLeft === true,
   showBars: p?.showBars !== false,
   showForecast: p?.showForecast !== false,
+  runOutOnBar: p?.runOutOnBar !== false,
   otherMachines: p?.otherMachines === true,
   markAccount: p?.markAccount !== false,
   sessionOnBar: listOf(p, "sessionOnBar"),
@@ -65,6 +66,11 @@ export function toggleShowLeft(prefs) {
 export function toggleShowForecast(prefs) {
   const n = normalize(prefs);
   return { ...n, showForecast: !n.showForecast };
+}
+
+export function toggleRunOutOnBar(prefs) {
+  const n = normalize(prefs);
+  return { ...n, runOutOnBar: !n.runOutOnBar };
 }
 
 export function toggleShowBars(prefs) {

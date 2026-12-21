@@ -58,6 +58,11 @@ export function forecast(w, asOf, now) {
   return { text: spare < w.resetsAt - now ? `${timeLeft(spare)} to spare` : "Lasts until reset", warn: false };
 }
 
+export function runOutSoon(w, asOf, now) {
+  const r = runOut(w, asOf);
+  return r && r.at < w.resetsAt && r.at > now ? `out ${timeLeft(Math.round(r.at - now)).split(" ")[0]}` : null;
+}
+
 export function ago(epoch, now) {
   const s = Math.max(0, now - epoch);
   if (s < 90) return "just now";

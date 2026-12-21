@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { effectivePrefs, inPanel, inPanelWindow, isFolded, isOnBar, isShown, spendOnBar, toggleFolded, toggleMarkAccount, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowForecast, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
+import { effectivePrefs, inPanel, inPanelWindow, isFolded, isOnBar, isShown, spendOnBar, toggleFolded, toggleMarkAccount, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowForecast, toggleRunOutOnBar, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
 
 test("layout presets apply until saved prefs exist", () => {
   const props = { hidden: ["codex"], hiddenWindows: ["claude:session"] };
-  assert.deepEqual(effectivePrefs(null, props), { hidden: ["codex"], hiddenWindows: ["claude:session"], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, showForecast: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs({ hidden: [], hiddenWindows: [] }, props), { hidden: [], hiddenWindows: [], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, showForecast: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs(null, {}), { hidden: [], hiddenWindows: [], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, showForecast: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs(undefined, undefined), { hidden: [], hiddenWindows: [], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, showForecast: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(null, props), { hidden: ["codex"], hiddenWindows: ["claude:session"], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, showForecast: true, runOutOnBar: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs({ hidden: [], hiddenWindows: [] }, props), { hidden: [], hiddenWindows: [], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, showForecast: true, runOutOnBar: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(null, {}), { hidden: [], hiddenWindows: [], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, showForecast: true, runOutOnBar: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(undefined, undefined), { hidden: [], hiddenWindows: [], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, showForecast: true, runOutOnBar: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
 });
 
 test("anything not listed is shown, including new windows", () => {
@@ -209,4 +209,12 @@ test("showForecast: on unless saved off, toggles, and other toggles keep it", ()
   assert.equal(off.showForecast, false);
   assert.equal(toggleShowForecast(off).showForecast, true);
   assert.equal(toggleShowBars(off).showForecast, false);
+});
+
+test("runOutOnBar: on unless saved off, toggles, and other toggles keep it", () => {
+  assert.equal(effectivePrefs().runOutOnBar, true);
+  const off = toggleRunOutOnBar(effectivePrefs());
+  assert.equal(off.runOutOnBar, false);
+  assert.equal(toggleRunOutOnBar(off).runOutOnBar, true);
+  assert.equal(toggleShowForecast(off).runOutOnBar, false);
 });

@@ -1,4 +1,4 @@
-import { timeLeft, level, pace, ago, tokens, forecast } from "./format.js";
+import { timeLeft, level, pace, ago, tokens, forecast, runOutSoon } from "./format.js";
 import { isShown, inPanel, inPanelWindow, isFolded, spendOnBar, effectivePrefs } from "./prefs.js";
 import { PROVIDERS } from "../providers/index.js";
 
@@ -18,9 +18,9 @@ const shownReading = (st) => (st?.report?.status === "ok" ? st.report : st?.last
 const shownPercent = (percent, showLeft) => (showLeft ? Math.max(0, 100 - percent) : percent);
 const shownTick = (elapsed, showLeft) => (elapsed != null && showLeft ? 1 - elapsed : elapsed);
 
-export function segmentView(w, now, showResetTime = false, showLeft = false) {
+export function segmentView(w, now, showResetTime = false, showLeft = false, asOf = null) {
   if (passed(w, now)) {
-    return { id: w.id, short: w.short, text: NO_READING, brief: NO_READING, level: "ok", fill: 0, tick: null, expired: true };
+    return { id: w.id, short: w.short, text: NO_READING, brief: NO_READING, level: "ok", fill: 0, tick: null, expired: true, runOut: null };
   }
   const lv = level(w.percent);
   const timeToReset = w.resetsAt != null ? ` · ${timeLeft(w.resetsAt - now)}` : "";
@@ -35,6 +35,7 @@ export function segmentView(w, now, showResetTime = false, showLeft = false) {
     fill: fillOf(percent),
     tick: shownTick(pace(w, now)?.elapsed ?? null, showLeft),
     expired: false,
+    runOut: asOf != null ? runOutSoon(w, asOf, now) : null,
   };
 }
 
@@ -205,12 +206,14 @@ function barReading(report, lastGood) {
   return { mark: null, source: report };
 }
 
+const runOutAsOf = (st, source, now, prefs) => (prefs.runOutOnBar && st?.report?.status === "ok" && source != null && !isStale(source, now) ? source.observedAt : null);
+
 function limitsBarGroup(p, st, now, prefs, active) {
   if (!isShown(prefs, p.id) || st?.installed === false) return null;
   const { mark, source } = barReading(st?.report ?? null, st?.lastGood ?? null);
   const segments = (source?.windows ?? [])
     .filter((w) => isShown(prefs, p.id, w.id, w.offBarByDefault === true))
-    .map((w) => segmentView(w, now, prefs.showResetTime, prefs.showLeft));
+    .map((w) => segmentView(w, now, prefs.showResetTime, prefs.showLeft, runOutAsOf(st, source, now, prefs)));
   const dim = mark === FAILED_MARK || (source != null && isStale(source, now));
   return { providerId: p.id, name: p.name, icon: p.icon, mark, dim, segments, ...tagged(p), ...marked(p, active) };
 }
@@ -236,8 +239,10 @@ const LABEL_GAP_W = 8;
 
 const spendWidth = (g) => LABEL_GAP_W + LABEL_CHAR_W * "today".length + CHAR_W * g.spend.length + GAP_W;
 
+const runOutWidth = (s, density) => (s.runOut != null && density < DENSITY.BRIEF ? LABEL_GAP_W + LABEL_CHAR_W * s.runOut.length : 0);
+
 function segmentWidth(s, density) {
-  const text = CHAR_W * (density === DENSITY.BRIEF ? s.brief : s.text).length + GAP_W;
+  const text = CHAR_W * (density === DENSITY.BRIEF ? s.brief : s.text).length + GAP_W + runOutWidth(s, density);
   if (density >= DENSITY.NO_LABELS) return text;
   const label = LABEL_GAP_W + LABEL_CHAR_W * s.short.length;
   return density === DENSITY.NO_BARS ? label + text : label + SEGMENT_BAR_W + text;

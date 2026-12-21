@@ -306,6 +306,8 @@ const lim = (windows, at = NOW) => ({ report: okReport("x", at, windows, "pro"),
 const spend = (today, week, at = NOW) => ({ report: spendReport("y", at, today, week), lastGood: spendReport("y", at, today, week), installed: true });
 const NONE = { report: null, lastGood: null, installed: null };
 const GONE = { report: null, lastGood: null, installed: false };
+const stripBar = (m) => ({ ...m, groups: m.groups.map((g) => ({ ...g, segments: g.segments.map(({ runOut, ...seg }) => (assert.equal(runOut, null), seg)) })) });
+
 const strip = (m) => {
   const { arrows, ...rest } = m;
   assert.equal(typeof arrows, "boolean");
@@ -334,7 +336,7 @@ test("card: default prefs give today's groups, plus kind/folded/summary", () => 
   for (const [name, mk] of Object.entries(scenarios)) {
     for (const providers of [[claude, codex], WITH_SPEND, PROVIDERS]) {
       assert.deepEqual(strip(cardModel(mk(), SNAP_NOW, providers, NO_FORECAST)), before[name].card, `${name} card, ${providers.length} providers`);
-      assert.deepEqual(barModel(mk(), DEFAULTS, SNAP_NOW, providers), before[name].bar, `${name} bar, ${providers.length} providers`);
+      assert.deepEqual(stripBar(barModel(mk(), DEFAULTS, SNAP_NOW, providers)), before[name].bar, `${name} bar, ${providers.length} providers`);
     }
   }
 });
@@ -511,8 +513,8 @@ test("card and bar: OpenCode and Pi not installed (the state after their first f
     const card = cardModel(st, SNAP_NOW, PROVIDERS, NO_FORECAST);
     assert.equal(card.arrows, false, name);
     assert.deepEqual(strip(card), before[name].card, `${name} card`);
-    assert.deepEqual(barModel(st, DEFAULTS, SNAP_NOW, PROVIDERS), before[name].bar, `${name} bar`);
-    assert.deepEqual(barModel(st, livePrefs(undefined, undefined), SNAP_NOW, PROVIDERS), before[name].bar, `${name} bar, live default prefs`);
+    assert.deepEqual(stripBar(barModel(st, DEFAULTS, SNAP_NOW, PROVIDERS)), before[name].bar, `${name} bar`);
+    assert.deepEqual(stripBar(barModel(st, livePrefs(undefined, undefined), SNAP_NOW, PROVIDERS)), before[name].bar, `${name} bar, live default prefs`);
   }
 });
 
@@ -521,7 +523,7 @@ test("card, bar and density: a passed reset, tight windows and bar prefs give wh
   for (const [name, mk] of Object.entries(extraScenarios)) {
     for (const [pname, raw] of Object.entries(BAR_PREFS)) {
       const want = before[name][pname];
-      const prefs = livePrefs({ ...raw, showForecast: false }, undefined);
+      const prefs = livePrefs({ ...raw, showForecast: false, runOutOnBar: false }, undefined);
       for (const extra of [{}, { opencode: GONE, pi: GONE }]) {
         for (const providers of [[claude, codex], PROVIDERS]) {
           const at = `${name}, ${pname}, ${providers.length} providers${extra.pi ? ", spend not installed" : ""}`;
@@ -530,7 +532,7 @@ test("card, bar and density: a passed reset, tight windows and bar prefs give wh
           assert.equal(card.arrows, false, at);
           assert.deepEqual(strip(card), want.card, `${at}: card`);
           const bar = barModel(st, prefs, SNAP_NOW, providers);
-          assert.deepEqual(bar, want.bar, `${at}: bar`);
+          assert.deepEqual(stripBar(bar), want.bar, `${at}: bar`);
           const density = Object.fromEntries(DENSITY_WIDTHS.map((w) => [w, chooseDensity(bar, w, prefs.showBars)]));
           assert.deepEqual(density, want.density, `${at}: density`);
         }

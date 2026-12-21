@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cardModel } from "../lib/view.js";
+import { barModel, cardModel, chooseDensity } from "../lib/view.js";
 import { effectivePrefs as livePrefs } from "../lib/prefs.js";
 import claude from "../providers/claude.js";
 
@@ -59,4 +59,30 @@ test("forecast: none from a stale reading, a failing fetch's last good one, or a
   const g = cardModel({ claude: { report, lastGood, installed: true } }, NOW, [claude], livePrefs()).groups[0];
   assert.deepEqual([g.rows[0].detail, g.rows[0].detailLevel], ["", null]);
   assert.deepEqual(forecastOf(weekly(99.9, 2), livePrefs(), NOW - 14 * 60), ["", null]);
+});
+
+const barOf = (w, prefs = livePrefs(), observedAt = NOW, status = "ok") => {
+  const report = { status, message: null, plan: null, observedAt, source: "x", windows: status === "ok" ? [w] : [] };
+  return barModel({ claude: { report, lastGood: { ...report, status: "ok", windows: [w] }, installed: true } }, prefs, NOW, [claude]);
+};
+
+test("bar: a window that runs out before its reset carries a short warning", () => {
+  assert.equal(barOf(weekly(50, 2)).groups[0].segments[0].runOut, "out 2d");
+  assert.equal(barOf(weekly(90, 4.75)).groups[0].segments[0].runOut, "out 12h");
+});
+
+test("bar: no warning when it lasts, when switched off, stale, failing, or already past", () => {
+  assert.equal(barOf(weekly(20, 3.5)).groups[0].segments[0].runOut, null);
+  assert.equal(barOf(weekly(50, 2), livePrefs({ runOutOnBar: false })).groups[0].segments[0].runOut, null);
+  assert.equal(barOf(weekly(50, 2), livePrefs(), NOW - 16 * 60).groups[0].segments[0].runOut, null);
+  assert.equal(barOf(weekly(50, 2), livePrefs(), NOW, "error").groups[0].segments[0].runOut, null);
+  assert.equal(barOf(weekly(99.9, 2), livePrefs(), NOW - 14 * 60).groups[0].segments[0].runOut, null);
+});
+
+test("bar: the warning takes room, so a tight bar steps down sooner", () => {
+  const warned = barOf(weekly(50, 2));
+  const calm = barOf(weekly(50, 2), livePrefs({ runOutOnBar: false }));
+  const fitsCalm = [80, 100, 120, 140, 160, 180].find((px) => chooseDensity(calm, px) === 0);
+  assert.ok(fitsCalm);
+  assert.notEqual(chooseDensity(warned, fitsCalm), 0);
 });

@@ -89,6 +89,7 @@ export function settingsPanel(canGoBack, states, panel) {
     .child(check({ id: "opt-reset-time", on: prefs.showResetTime, label: [text("Always show time to reset", t.foreground)], onToggle: act.toggleResetTime }, t))
     .child(check({ id: "opt-left", on: prefs.showLeft, label: [text("Show percent left", t.foreground)], onToggle: act.toggleLeft }, t))
     .child(check({ id: "opt-forecast", on: prefs.showForecast, label: [text("Show run-out estimate", t.foreground)], onToggle: act.toggleForecast }, t))
+    .child(check({ id: "opt-run-out-bar", on: prefs.runOutOnBar, label: [text("Run-out warning on the bar", t.foreground)], onToggle: act.toggleRunOutBar }, t))
     .child(check({ id: "opt-bars", on: prefs.showBars, label: [text("Show bars", t.foreground)], onToggle: act.toggleBars }, t))
     .child(check({ id: "opt-other-machines", on: prefs.otherMachines, label: [text("Read agents on other machines", t.foreground)], onToggle: act.toggleOtherMachines }, t))
     .when(marksActiveAccount(panel.providers), (e) => e.child(check({ id: "opt-mark-account", on: prefs.markAccount, label: [text("Mark the account this session uses", t.foreground)], onToggle: act.toggleMarkAccount }, t)))
