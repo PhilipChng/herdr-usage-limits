@@ -1,5 +1,5 @@
 import { timeLeft, level, pace, ago, tokens } from "./format.js";
-import { isShown, inPanel, isFolded, spendOnBar, effectivePrefs } from "./prefs.js";
+import { isShown, inPanel, inPanelWindow, isFolded, spendOnBar, effectivePrefs } from "./prefs.js";
 import { PROVIDERS } from "../providers/index.js";
 
 const STALE_AFTER_S = 15 * 60;
@@ -134,7 +134,7 @@ const planOf = (report) => (report?.status === "ok" && report.plan ? capitalized
 
 function limitsGroup(p, st, now, prefs) {
   const { report = null, lastGood = null } = st ?? {};
-  const windows = (report?.status === "ok" ? report.windows : lastGood?.windows) ?? [];
+  const windows = ((report?.status === "ok" ? report.windows : lastGood?.windows) ?? []).filter((w) => inPanelWindow(prefs, p.id, w.id));
   const closest = tightest(windows, now);
   const plan = planOf(report);
   return {

@@ -4,6 +4,7 @@ import { SESSION_TITLE, iconButton, providerIcon, rule } from "./kit.js";
 import { panelShell } from "./panel.js";
 import { inPanel, isOnBar } from "../lib/prefs.js";
 import { settingsRows } from "../lib/settings.js";
+import { marksActiveAccount } from "../providers/index.js";
 
 const PANEL_BOX_W = 40;
 const WINDOW_INDENT = 21;
@@ -55,6 +56,7 @@ function providerChecks(row, act, t) {
   const head = check({ id: `p-${p.id}`, on: row.on, label: [providerIcon(p.id, p.icon, color), text(p.name, color)], onToggle, extra: row.reason, panel }, t);
   const windows = row.windows.map((w) => check({
     id: `w-${p.id}-${w.id}`, on: w.on, label: [text(w.long, row.on ? t.muted : t.dim)], onToggle: () => act.toggleWindow(p.id, w.id, w.offBarByDefault), indent: WINDOW_INDENT,
+    panel: { on: w.inPanel, onToggle: () => act.togglePanelWindow(p.id, w.id) },
   }, t));
   return [head, ...windows];
 }
@@ -88,6 +90,7 @@ export function settingsPanel(canGoBack, states, panel) {
     .child(check({ id: "opt-left", on: prefs.showLeft, label: [text("Show percent left", t.foreground)], onToggle: act.toggleLeft }, t))
     .child(check({ id: "opt-bars", on: prefs.showBars, label: [text("Show bars", t.foreground)], onToggle: act.toggleBars }, t))
     .child(check({ id: "opt-other-machines", on: prefs.otherMachines, label: [text("Read agents on other machines", t.foreground)], onToggle: act.toggleOtherMachines }, t))
+    .when(marksActiveAccount(panel.providers), (e) => e.child(check({ id: "opt-mark-account", on: prefs.markAccount, label: [text("Mark the account this session uses", t.foreground)], onToggle: act.toggleMarkAccount }, t)))
     .child(rule(t))
     .child(sessionChecks(prefs, act, t))
     .child(div().text_size(10.5).text_color(t.dim).child(DATA_NOTE));

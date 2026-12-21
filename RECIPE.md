@@ -28,7 +28,8 @@ key and, when there is none, OpenCode's own sign-in.
   the others add their short name right after the icon: the name without a
   leading "Claude", trimmed and lowercased (`Claude Work` → `work`), 10.5px
   `foreground` semibold, 4px from the icon. The account the focused terminal's
-  Claude Code runs on gets a 6px round `accent` dot before its icon. No
+  Claude Code runs on gets a 6px round `accent` dot before its icon, unless
+  "Mark the account this session uses" is unticked. No
   background around the group. One account or none: no name, no dot.
 - Antigravity (agy) comes right after Codex, when installed: Herdr's
   `icons/antigravity.svg`, multicoloured, so drawn as an image like Claude's,
@@ -81,8 +82,11 @@ key and, when there is none, OpenCode's own sign-in.
   Nothing else focused, no block.
 - Several Claude accounts: each has its own section and plan badge; the one the
   focused session runs on adds, after the badge, a 6px `accent` dot and
-  `this session` (10.5px `accent`), 4px apart. Each is its own row in the
-  settings.
+  `this session` (10.5px `accent`), 4px apart, unless "Mark the account this
+  session uses" is unticked. Each is its own row in the settings.
+- A window whose panel box is unticked leaves the panel, rows and folded line
+  alike; the folded line is then the tightest of the windows left. It stays on
+  the bar unless its bar box is unticked too.
 - Left boxes are about the bar, right boxes about the panel; a provider on
   neither isn't fetched, and ticking it again fetches it at once. The session
   isn't read while its block is out of the panel and none of its numbers is on
@@ -96,11 +100,14 @@ key and, when there is none, OpenCode's own sign-in.
   answered once, and an explicit click always wins.
 - ⚙ swaps the panel, in place, to settings: a header line, `Bar` on the left
   and `Panel` at the right edge; a row per provider with a bar box on the left
-  and a panel box at the right end, and, under it, a bar box per window; for
+  and a panel box at the right end, and, under it, per window a bar box on the
+  left and a panel box at the right end; for
   OpenCode and Pi the left box is "today's tokens on the bar"; "Always show
   time to reset" (off by default); "Show percent left" (off by default);
   "Show bars" (on by default, off leaves
-  numbers only); "This session" with its own panel box, and its rows for the
+  numbers only); "Read agents on other machines" (off by default); with two
+  Claude accounts or more, "Mark the account this session uses" (on by
+  default; off, no dot or "this session", and the session isn't read for it); "This session" with its own panel box, and its rows for the
   bar; a footnote on where data comes from. ← swaps back, and it opens on
   limits again next time. ↻ has a 30 s cooldown.
 
@@ -155,11 +162,14 @@ key and, when there is none, OpenCode's own sign-in.
   Optional presets in `content.props`: `{ "hidden": ["codex"],
   "hiddenWindows": ["claude:session"], "shownWindows": ["agy:3p-5h"], "showResetTime": true,
   "sessionOnBar": ["context", "calls", "compactions"], "panelHidden": ["session"],
+  "panelHiddenWindows": ["claude:weekly_scoped:Fable"], "markAccount": false,
   "folded": ["claude"], "spendOnBar": { "opencode": true } }` (used until the person
   changes anything in the settings). `hidden` and `hiddenWindows` mean "hidden from
   the bar"; `shownWindows` lists the windows marked off the bar by default that
   were ticked onto it (`hiddenWindows` doesn't apply to those, and a hidden
   provider hides them too); `panelHidden` lists providers, and `"session"`, left out of the panel;
+  `panelHiddenWindows` lists windows (`provider:window`) left out of the panel;
+  `markAccount: false` drops the mark on the account the focused session runs on;
   `folded` lists folded providers; `spendOnBar` holds an explicit bar choice per
   spend provider. Every key is optional, so older prefs and presets read as before.
   `claudeAccounts: [{ configDir, name?, id? }]` is read once at start and is not a

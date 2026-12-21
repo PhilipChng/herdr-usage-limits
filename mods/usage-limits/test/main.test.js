@@ -100,7 +100,7 @@ const SCENARIOS = {
     await s.frame("first render");
     await s.frame("session read");
     await throughWidthsToSettings(s, [2000, 420, 260, 120]);
-    for (const id of ["p-codex-bar", "w-claude-weekly_all", "s-context", "s-calls", "s-compactions"]) {
+    for (const id of ["p-codex-bar", "w-claude-weekly_all-bar", "s-context", "s-calls", "s-compactions"]) {
       await s.press(id);
       await s.frame(`toggled ${id}`);
     }
@@ -119,6 +119,12 @@ const SCENARIOS = {
     await s.press("panel-session");
     await s.frame("session out of the panel");
     await s.press("panel-session");
+    await s.press("w-claude-weekly_all-panel");
+    await s.press("ul-back");
+    await s.frame("weekly out of the panel, still on the bar");
+    await s.press("ul-settings");
+    await s.frame("settings: weekly's panel box unticked");
+    await s.press("w-claude-weekly_all-panel");
     await s.press("ul-back");
     await s.frame("back to limits");
     await s.press("ul-head-claude");
@@ -215,6 +221,12 @@ const SCENARIOS = {
     await s.press("ul-back");
     s.cx.timers[0][1](s.cx);
     await s.frame("session out of the panel, none of it on the bar: the account still marked");
+    await s.press("ul-settings");
+    await s.frame("settings with two accounts: the account mark option");
+    await s.press("opt-mark-account");
+    await s.press("ul-back");
+    s.cx.timers[0][1](s.cx);
+    await s.frame("account mark switched off: no dot on the bar or in the panel");
     return s.frames;
   },
 
@@ -239,10 +251,10 @@ const SCENARIOS = {
     s.start();
     await s.frame("first render: Gemini's windows on the bar, the others' only in the panel");
     await throughWidthsToSettings(s, [2000]);
-    await s.press("w-agy-3p-5h");
+    await s.press("w-agy-3p-5h-bar");
     await s.frame("others' 5-hour ticked onto the bar");
-    await s.press("w-agy-3p-5h");
-    await s.press("w-agy-gemini-weekly");
+    await s.press("w-agy-3p-5h-bar");
+    await s.press("w-agy-gemini-weekly-bar");
     await s.frame("others' 5-hour back off, Gemini's weekly off");
     return s.frames;
   },

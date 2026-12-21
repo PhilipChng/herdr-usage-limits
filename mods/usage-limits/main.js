@@ -17,6 +17,8 @@ const TICK_MS = 60 * 1000;
 const BAR_PADDING_W = 24;
 
 const sessionWanted = (prefs) => inPanel(prefs, "session") || prefs.sessionOnBar.length > 0;
+const marksAccount = (prefs, providers) => prefs.markAccount && marksActiveAccount(providers);
+const readWanted = (prefs, providers) => sessionWanted(prefs) || marksAccount(prefs, providers);
 
 function panelIsEmpty(view, panel, session, prefs) {
   const sessionPending = inPanel(prefs, "session") && (view.sessionChoices || view.sessionManual);
@@ -33,7 +35,7 @@ export default class UsageLimits extends View {
       lastFetchAtS: {}, fetching: {}, forcedNext: {}, unwanted: {},
     });
     this.act = viewActions(this);
-    this.sessionWas = sessionWanted(this.prefs());
+    this.sessionWas = readWanted(this.prefs(), this.providers);
     this.seenRefresh = shared(KEY_REFRESH) ?? 0;
     this.tick(cx, true);
     cx.timer.every(TICK_MS, (next) => this.tick(next, false));
@@ -84,7 +86,7 @@ export default class UsageLimits extends View {
 
   readSession(cx) {
     const numbers = sessionWanted(this.prefs());
-    if (!numbers && !marksActiveAccount(this.providers)) return this.forgetSession();
+    if (!readWanted(this.prefs(), this.providers)) return this.forgetSession();
     if (this.sessionBusy) return undefined;
     const { terminal, sessionRevision } = this;
     this.sessionReadAtMs = Date.now();
@@ -107,7 +109,7 @@ export default class UsageLimits extends View {
   followFocus(cx, prefs) {
     const focus = focused();
     const terminal = focus?.terminal ?? focus?.agent ?? null;
-    const wantedNow = sessionWanted(prefs);
+    const wantedNow = readWanted(prefs, this.providers);
     if (terminal !== this.terminal) {
       Object.assign(this, { terminal, session: null, sessionChoices: null, sessionChoosing: false, sessionManual: false, activeAccount: null });
       this.readSession(cx);
@@ -137,9 +139,13 @@ export default class UsageLimits extends View {
     for (const p of this.providers) if (st[p.id]?.installed === false && p.kind !== "spend" && wanted(prefs, p, st, this.providers)) this.fetch(p, cx);
   }
 
+  shownAccount(prefs) {
+    return marksAccount(prefs, this.providers) ? this.activeAccount : null;
+  }
+
   drawPanel(t, prefs) {
     const st = states();
-    const panel = cardModel(st, nowS(), this.providers, prefs, this.activeAccount);
+    const panel = cardModel(st, nowS(), this.providers, prefs, this.shownAccount(prefs));
     const session = inPanel(prefs, "session") ? sessionView(this.session?.data, this.session?.title) : null;
     const empty = panelIsEmpty(this, panel, session, prefs);
     if (empty) this.panel = PANEL.SETTINGS;
@@ -156,7 +162,7 @@ export default class UsageLimits extends View {
     this.fetchNewlyWanted(cx, prefs);
     this.fetchMissingOnceMachinesConnect(cx, prefs);
     const t = theme();
-    const model = barModel(states(), prefs, nowS(), this.providers, this.activeAccount);
+    const model = barModel(states(), prefs, nowS(), this.providers, this.shownAccount(prefs));
     const numbers = sessionOnBar(this.session?.data, prefs);
     const room = this.width ? this.width - BAR_PADDING_W - sessionNumbersWidth(numbers) : Infinity;
     return statusBar({

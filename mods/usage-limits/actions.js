@@ -3,7 +3,7 @@ import { PANEL_CLOSE_DELAY_MS } from "./lib/mod.js";
 import { KEY_BINDINGS } from "./lib/session-binding.js";
 import { closedSinceLeft, hoveredAfter, panelOnEnter } from "./lib/view.js";
 import { spendBarOn } from "./lib/settings.js";
-import { toggleFolded, toggleOnBar, togglePanel, toggleProvider, toggleShowBars, toggleOtherMachines, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "./lib/prefs.js";
+import { toggleFolded, toggleMarkAccount, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleShowBars, toggleOtherMachines, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "./lib/prefs.js";
 
 export const KEY_STATE = "usage-limits.state";
 export const KEY_PREFS = "usage-limits.prefs";
@@ -98,12 +98,14 @@ function prefsActions(view) {
   return {
     togglePanel: (id) => save((p) => togglePanel(p, id)),
     toggleProvider: (id) => save((p) => toggleProvider(p, id)),
+    togglePanelWindow: (providerId, windowId) => save((p) => togglePanelWindow(p, providerId, windowId)),
     toggleWindow: (providerId, windowId, offBarByDefault) => save((p) => toggleWindow(p, providerId, windowId, offBarByDefault)),
     toggleSpendBar: (id) => save((p) => toggleSpendOnBar(p, id, spendBarOn(p, states(), id, view.providers))),
     toggleResetTime: () => save(toggleShowResetTime),
     toggleLeft: () => save(toggleShowLeft),
     toggleBars: () => save(toggleShowBars),
     toggleOtherMachines: () => save(toggleOtherMachines),
+    toggleMarkAccount: () => save(toggleMarkAccount),
     toggleOnBar: (row) => save((p) => toggleOnBar(p, row)),
   };
 }

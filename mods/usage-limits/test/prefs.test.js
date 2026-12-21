@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { effectivePrefs, inPanel, isFolded, isOnBar, isShown, spendOnBar, toggleFolded, toggleOnBar, togglePanel, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
+import { effectivePrefs, inPanel, inPanelWindow, isFolded, isOnBar, isShown, spendOnBar, toggleFolded, toggleMarkAccount, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
 
 test("layout presets apply until saved prefs exist", () => {
   const props = { hidden: ["codex"], hiddenWindows: ["claude:session"] };
-  assert.deepEqual(effectivePrefs(null, props), { hidden: ["codex"], hiddenWindows: ["claude:session"], shownWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs({ hidden: [], hiddenWindows: [] }, props), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs(null, {}), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs(undefined, undefined), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(null, props), { hidden: ["codex"], hiddenWindows: ["claude:session"], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs({ hidden: [], hiddenWindows: [] }, props), { hidden: [], hiddenWindows: [], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(null, {}), { hidden: [], hiddenWindows: [], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(undefined, undefined), { hidden: [], hiddenWindows: [], shownWindows: [], panelHiddenWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, markAccount: true, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
 });
 
 test("anything not listed is shown, including new windows", () => {
@@ -171,4 +171,33 @@ test("otherMachines: off unless saved on, and toggles", () => {
   const on = toggleOtherMachines(effectivePrefs(null, null));
   assert.equal(on.otherMachines, true);
   assert.equal(toggleOtherMachines(on).otherMachines, false);
+});
+
+test("panel windows: every window in the panel until untucked there, and a layout can preset it", () => {
+  assert.equal(inPanelWindow(effectivePrefs(), "claude", "weekly_scoped:Fable"), true);
+  const preset = effectivePrefs(null, { panelHiddenWindows: ["claude:weekly_scoped:Fable"] });
+  assert.equal(inPanelWindow(preset, "claude", "weekly_scoped:Fable"), false);
+  assert.equal(inPanelWindow(preset, "claude", "weekly_all"), true);
+  assert.equal(inPanelWindow(preset, "claude-work", "weekly_scoped:Fable"), true);
+});
+
+test("togglePanelWindow round-trips, doesn't mutate, and leaves the bar choice alone", () => {
+  const p = effectivePrefs();
+  const off = togglePanelWindow(p, "claude", "weekly_scoped:Fable");
+  assert.deepEqual(off.panelHiddenWindows, ["claude:weekly_scoped:Fable"]);
+  assert.deepEqual(off.hiddenWindows, []);
+  assert.equal(isShown(off, "claude", "weekly_scoped:Fable"), true);
+  assert.deepEqual(p.panelHiddenWindows, []);
+  assert.deepEqual(togglePanelWindow(off, "claude", "weekly_scoped:Fable").panelHiddenWindows, []);
+  assert.deepEqual(toggleWindow(off, "claude", "weekly_all").panelHiddenWindows, ["claude:weekly_scoped:Fable"]);
+});
+
+test("markAccount: on unless saved off, toggles, and other toggles keep it", () => {
+  assert.equal(effectivePrefs().markAccount, true);
+  assert.equal(effectivePrefs({ markAccount: false }).markAccount, false);
+  const off = toggleMarkAccount(effectivePrefs());
+  assert.equal(off.markAccount, false);
+  assert.equal(toggleMarkAccount(off).markAccount, true);
+  assert.equal(toggleShowBars(off).markAccount, false);
+  assert.equal(togglePanel(off, "session").markAccount, false);
 });

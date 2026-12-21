@@ -544,3 +544,16 @@ test("sessionNumbersWidth: label, bar and icon each take their room", () => {
   assert.equal(sessionNumbersWidth([ctx, calls]), 157.5);
   assert.equal(sessionNumbersWidth([{ ...ctx, fill: null }]), 14 + 21 + 14 + 27.5);
 });
+
+test("cardModel: a window out of the panel leaves its rows and the folded summary", () => {
+  const report = { status: "ok", plan: null, observedAt: NOW, source: "x", windows: [W({ id: "a", percent: 20 }), W({ id: "b", percent: 80 })] };
+  const g = cardModel({ claude: { report, lastGood: report, installed: true } }, NOW, [claude], { ...livePrefs(), panelHiddenWindows: ["claude:b"] }).groups[0];
+  assert.deepEqual(g.rows.map((r) => r.id), ["a"]);
+  assert.equal(g.summary.id, "a");
+});
+
+test("barModel: a window out of the panel stays on the bar", () => {
+  const report = { status: "ok", plan: null, observedAt: NOW, source: "x", windows: [W({ id: "a" }), W({ id: "b" })] };
+  const g = barModel({ claude: { report, lastGood: report, installed: true } }, { ...livePrefs(), panelHiddenWindows: ["claude:b"] }, NOW, [claude]).groups[0];
+  assert.equal(g.segments.length, 2);
+});

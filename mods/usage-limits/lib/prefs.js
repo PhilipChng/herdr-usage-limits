@@ -4,10 +4,12 @@ const normalize = (p) => ({
   hidden: listOf(p, "hidden"),
   hiddenWindows: listOf(p, "hiddenWindows"),
   shownWindows: listOf(p, "shownWindows"),
+  panelHiddenWindows: listOf(p, "panelHiddenWindows"),
   showResetTime: p?.showResetTime === true,
   showLeft: p?.showLeft === true,
   showBars: p?.showBars !== false,
   otherMachines: p?.otherMachines === true,
+  markAccount: p?.markAccount !== false,
   sessionOnBar: listOf(p, "sessionOnBar"),
   panelHidden: listOf(p, "panelHidden"),
   folded: listOf(p, "folded"),
@@ -37,6 +39,18 @@ export function toggleWindow(prefs, providerId, windowId, offBarByDefault = fals
   const n = normalize(prefs);
   const key = windowKey(providerId, windowId);
   return offBarByDefault ? { ...n, shownWindows: flip(n.shownWindows, key) } : { ...n, hiddenWindows: flip(n.hiddenWindows, key) };
+}
+
+export const inPanelWindow = (prefs, providerId, windowId) => !(prefs.panelHiddenWindows ?? []).includes(windowKey(providerId, windowId));
+
+export function togglePanelWindow(prefs, providerId, windowId) {
+  const n = normalize(prefs);
+  return { ...n, panelHiddenWindows: flip(n.panelHiddenWindows, windowKey(providerId, windowId)) };
+}
+
+export function toggleMarkAccount(prefs) {
+  const n = normalize(prefs);
+  return { ...n, markAccount: !n.markAccount };
 }
 
 export function toggleShowResetTime(prefs) {

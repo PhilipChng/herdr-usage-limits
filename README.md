@@ -114,7 +114,8 @@ For OpenCode, Pi and Antigravity the second line also names the agent and the mo
 
 Click ⚙ in the panel. Each provider has two boxes: the left one, under **Bar**, is about
 the bar; the right one, under **Panel**, is about the panel. They are separate, and by
-default the panel still shows everything. "This session" has a Panel box too. A provider
+default the panel still shows everything. Each limit has both boxes too, so a limit can
+leave the panel and stay on the bar, or the other way round. "This session" has a Panel box too. A provider
 on neither the bar nor the panel isn't asked, and the session isn't read while its block
 is out of the panel and none of its numbers is on the bar. Every choice, and every fold, is
 remembered across restarts.
@@ -126,6 +127,7 @@ remembered across restarts.
 - **Always show time to reset** adds the time to every limit, green ones too.
 - **Show percent left** shows what's left instead of what's used: `94%` left rather than `6%` used. The bar drains instead of filling, and the tick moves to the time still left, so a bar shorter than its tick is running out too fast. Colors still warn by what's used.
 - **Show bars** keeps a bar beside each limit. Untick it for numbers only.
+- **Mark the account this session uses** shows only with two Claude accounts or more, on by default. Untick it to drop the dot and "this session" when your Claude Code statusline already says which account it runs on.
 - **This session** puts the numbers on the bar: `ctx` for context, then calls and compactions, each with its icon.
 
 <p align="center">
@@ -210,6 +212,7 @@ section in the panel with its plan, its own row in the settings.
   the icon: `work`.
 - The account the focused terminal's Claude Code runs on gets a dot before its icon,
   and a dot and "this session" in its panel header. Another agent, or none: no dot.
+  Untick **Mark the account this session uses** in the settings to drop the mark.
 - Each account's `claude` is asked on its own, every 5 minutes.
 - `~/.claude` is asked with `CLAUDE_CONFIG_DIR` unset, as Claude Code's default sign-in
   expects.
