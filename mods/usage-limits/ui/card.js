@@ -74,7 +74,8 @@ export function limitsGroup(g, arrows, panel) {
   const { t } = panel;
   return v_flex().gap(8).child(head
     .child(g.failed ? failure(g.status, t) : rightLabel(g.foldedLabel ?? s.long, t))
-    .child(foldedNumbers(g, s, t)));
+    .child(foldedNumbers(g, s, t)))
+    .when(s.detailLevel != null, (e) => e.child(div().text_size(11).text_color(levelColor(s.detailLevel, t)).truncate().child(s.detail)));
 }
 
 export function spendLine(g, t) {

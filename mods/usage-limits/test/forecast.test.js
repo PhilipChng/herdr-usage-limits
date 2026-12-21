@@ -37,7 +37,7 @@ test("forecast: nothing too early in the window, untouched, used up, or without 
 });
 
 test("forecast: paced from when the reading was taken, counted down to now", () => {
-  assert.deepEqual(forecastOf(weekly(25, 2), livePrefs(), NOW - DAY), ["Runs out in 2d 0h", "warn"]);
+  assert.deepEqual(forecastOf(weekly(50, 2), livePrefs(), NOW - 10 * 60), ["Runs out in 1d 23h", "warn"]);
   assert.deepEqual(forecastOf(weekly(25, 2)), ["6h 0m to spare", null]);
 });
 
@@ -50,4 +50,13 @@ test("forecast: the folded summary carries the estimate of its window", () => {
   const report = { status: "ok", plan: null, observedAt: NOW, source: "x", windows: [weekly(10, 3.5), weekly(50, 2)] };
   const g = cardModel({ claude: { report, lastGood: report, installed: true } }, NOW, [claude], livePrefs()).groups[0];
   assert.equal(g.summary.detail, "Runs out in 2d 0h");
+});
+
+test("forecast: none from a stale reading, a failing fetch's last good one, or a run-out time already past", () => {
+  assert.deepEqual(forecastOf(weekly(50, 2), livePrefs(), NOW - 16 * 60), ["", null]);
+  const lastGood = { status: "ok", plan: null, observedAt: NOW, source: "x", windows: [weekly(50, 2)] };
+  const report = { status: "error", message: "offline", plan: null, observedAt: NOW, source: "x", windows: [] };
+  const g = cardModel({ claude: { report, lastGood, installed: true } }, NOW, [claude], livePrefs()).groups[0];
+  assert.deepEqual([g.rows[0].detail, g.rows[0].detailLevel], ["", null]);
+  assert.deepEqual(forecastOf(weekly(99.9, 2), livePrefs(), NOW - 14 * 60), ["", null]);
 });

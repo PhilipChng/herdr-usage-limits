@@ -141,7 +141,8 @@ function limitsGroup(p, st, now, prefs) {
   const { report = null, lastGood = null } = st ?? {};
   const source = report?.status === "ok" ? report : lastGood;
   const windows = (source?.windows ?? []).filter((w) => inPanelWindow(prefs, p.id, w.id));
-  const row = (w) => cardRow(w, now, prefs.showLeft, source?.observedAt ?? null, prefs.showForecast);
+  const current = report?.status === "ok" && !isStale(report, now);
+  const row = (w) => cardRow(w, now, prefs.showLeft, source?.observedAt ?? null, prefs.showForecast && current);
   const closest = tightest(windows, now);
   const plan = planOf(report);
   return {

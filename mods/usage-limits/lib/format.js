@@ -52,7 +52,7 @@ function runOut(w, asOf) {
 export function forecast(w, asOf, now) {
   const r = runOut(w, asOf);
   if (!r) return null;
-  if (r.at < w.resetsAt) return { text: `Runs out in ${timeLeft(Math.round(r.at - now))}`, warn: true };
+  if (r.at < w.resetsAt) return r.at > now ? { text: `Runs out in ${timeLeft(Math.round(r.at - now))}`, warn: true } : null;
   if (r.reserve < ON_PACE_POINTS) return { text: "On pace", warn: false };
   const spare = Math.round((r.reserve / 100) * w.durationSec);
   return { text: spare < w.resetsAt - now ? `${timeLeft(spare)} to spare` : "Lasts until reset", warn: false };

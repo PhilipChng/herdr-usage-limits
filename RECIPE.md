@@ -84,15 +84,18 @@ key and, when there is none, OpenCode's own sign-in.
   focused session runs on adds, after the badge, a 6px `accent` dot and
   `this session` (10.5px `accent`), 4px apart, unless "Mark the account this
   session uses" is unticked. Each is its own row in the settings.
-- With "Show run-out estimate" ticked (on by default), each panel row, and a
-  folded line's tightest row, has under it, 11px: the run-out time at the
+- With "Show run-out estimate" ticked (on by default), each panel row has
+  under it, 11px: the run-out time at the
   window's average pace since it opened (used percent over time since reset
   minus duration), paced from the reading's `observedAt` and counted down to
   now. Before the reset: `Runs out in 1d 4h` in the warn color. Otherwise,
   `dim`: the reserve (share of time passed minus share used) as time,
   `2d 9h to spare`; `On pace` under 3 points; `Lasts until reset` when the spare
   time is longer than the time to reset. Nothing in the first 5% of a window,
-  at 0% or 100% used, or without a reset or duration.
+  at 0% or 100% used, without a reset or duration, once the run-out time has
+  passed, or while the provider's report isn't ok or is stale (its last good
+  reading is shown, but its pace is out of date). A folded line shows only a
+  `Runs out` warning, under it, for its tightest window.
 - A window whose panel box is unticked leaves the panel, rows and folded line
   alike; the folded line is then the tightest of the windows left. It stays on
   the bar unless its bar box is unticked too.

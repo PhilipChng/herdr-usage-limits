@@ -187,6 +187,16 @@ const SCENARIOS = {
     return s.frames;
   },
 
+  async foldedRunningOut() {
+    const reply = JSON.parse(read("claude-get-usage.max.json"));
+    reply.response.response.rate_limits.limits.find((l) => l.kind === "weekly_all").percent = 90;
+    const s = session({ helpers: { ...ALL_OK, "claude-usage.sh": () => ok(JSON.stringify(reply)) }, props: { folded: ["claude"] } });
+    s.start();
+    await s.frame("first render");
+    await s.frame("claude folded, weekly runs out before its reset: the estimate under the folded line");
+    return s.frames;
+  },
+
   async spendOnly() {
     const opencodeSession = "tokens=30000 window=100000 calls=4 compactions=0 model=demo-model";
     const s = session({
