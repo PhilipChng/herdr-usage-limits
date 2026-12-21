@@ -15,6 +15,8 @@ import { BAR_PREFS, DENSITY_WIDTHS, extraScenarios, scenarios, NOW as SNAP_NOW }
 const NOW = Date.UTC(2026, 10, 4, 8, 0, 0) / 1000;
 const W = (o) => ({ id: "x", short: "wk", long: "Weekly", percent: 50, resetsAt: NOW + 58 * 3600, durationSec: 604800, ...o });
 const NO_FORECAST = livePrefs({ showForecast: false });
+const full = (s) => s.text + (s.timeShown ? ` · ${s.time.text}` : "");
+const brief = (s) => s.text + (s.timeBrief ? ` · ${s.time.brief}` : "");
 
 test("ok segment: percent only, fill and tick", () => {
   const s = segmentView(W(), NOW);
@@ -28,12 +30,12 @@ test("ok segment: percent only, fill and tick", () => {
 
 test("hot segment appends time to reset", () => {
   const s = segmentView(W({ percent: 92, resetsAt: NOW + 38 * 60, durationSec: 18000 }), NOW);
-  assert.equal(s.text, "92% · 38m");
+  assert.equal(full(s), "92% · 38m");
   assert.equal(s.level, "hot");
 });
 
 test("warn segment appends time to reset", () => {
-  assert.equal(segmentView(W({ percent: 74 }), NOW).text, "74% · 2d 10h");
+  assert.equal(full(segmentView(W({ percent: 74 }), NOW)), "74% · 2d 10h");
 });
 
 test("segment of a passed window is '—' with no tick", () => {
@@ -111,7 +113,7 @@ test("chooseDensity: with bars off it never picks the bars, and still narrows", 
 });
 
 test("showResetTime: a calm window shows its time too", () => {
-  assert.equal(segmentView(W(), NOW, true).text, "50% · 2d 10h");
+  assert.equal(full(segmentView(W(), NOW, true)), "50% · 2d 10h");
 });
 
 test("showResetTime off: a calm window stays percent only", () => {
@@ -119,18 +121,18 @@ test("showResetTime off: a calm window stays percent only", () => {
 });
 
 test("brief drops the time of a calm window only", () => {
-  assert.equal(segmentView(W(), NOW, true).brief, "50%");
-  assert.equal(segmentView(W({ percent: 74 }), NOW, true).brief, "74% · 2d 10h");
+  assert.equal(brief(segmentView(W(), NOW, true)), "50%");
+  assert.equal(brief(segmentView(W({ percent: 74 }), NOW, true)), "74% · 2d 10h");
 });
 
 test("showResetTime: no reset known, or already passed, adds no time", () => {
   assert.equal(segmentView(W({ resetsAt: null }), NOW, true).text, "50%");
   const s = segmentView(W({ resetsAt: NOW - 1 }), NOW, true);
-  assert.deepEqual([s.text, s.brief], ["—", "—"]);
+  assert.deepEqual([full(s), brief(s)], ["—", "—"]);
 });
 
 test("barModel: applies showResetTime from prefs", () => {
-  const texts = (prefs) => barModel(STATES(), prefs, NOW).groups[0].segments.map((s) => s.text);
+  const texts = (prefs) => barModel(STATES(), prefs, NOW).groups[0].segments.map(full);
   assert.ok(texts({ ...PREFS, showResetTime: true }).every((t) => t.includes(" · ")));
   assert.ok(!texts(PREFS).some((t) => t.includes(" · ")));
 });
@@ -144,12 +146,12 @@ test("showLeft: a segment shows what's left, its bar drains and its tick counts 
 
 test("showLeft: the colour and the time to reset still follow what's used", () => {
   const s = segmentView(W({ percent: 92, resetsAt: NOW + 38 * 60, durationSec: 18000 }), NOW, false, true);
-  assert.deepEqual([s.text, s.brief, s.level], ["8% · 38m", "8% · 38m", "hot"]);
-  assert.equal(segmentView(W(), NOW, true, true).text, "50% · 2d 10h");
+  assert.deepEqual([full(s), brief(s), s.level], ["8% · 38m", "8% · 38m", "hot"]);
+  assert.equal(full(segmentView(W(), NOW, true, true)), "50% · 2d 10h");
 });
 
 test("showLeft: over 100% used shows 0% left, and a passed window stays '—'", () => {
-  assert.deepEqual([segmentView(W({ percent: 104 }), NOW, false, true).text, segmentView(W({ percent: 104 }), NOW, false, true).fill], ["0% · 2d 10h", 0]);
+  assert.deepEqual([full(segmentView(W({ percent: 104 }), NOW, false, true)), segmentView(W({ percent: 104 }), NOW, false, true).fill], ["0% · 2d 10h", 0]);
   const s = segmentView(W({ percent: 95, resetsAt: NOW - 1 }), NOW, false, true);
   assert.deepEqual([s.text, s.fill, s.tick], ["—", 0, null]);
 });
@@ -159,7 +161,7 @@ test("showLeft: a window with no known period has no tick either way", () => {
 });
 
 test("barModel: applies showLeft from prefs", () => {
-  const texts = (prefs) => barModel(STATES(), prefs, NOW).groups[0].segments.map((s) => s.text);
+  const texts = (prefs) => barModel(STATES(), prefs, NOW).groups[0].segments.map(full);
   const used = texts(PREFS);
   const left = texts({ ...PREFS, showLeft: true });
   assert.deepEqual(left, used.map((t) => t.replace(/^(\d+)%/, (_m, n) => `${100 - Number(n)}%`)));
@@ -202,7 +204,7 @@ test("cardModel: a row's hint explains its tick with its own numbers", () => {
 
 const leftRow = (w) => {
   const report = { status: "ok", plan: null, observedAt: NOW, source: "x", windows: [W(w)] };
-  const prefs = { ...livePrefs(), showLeft: true };
+  const prefs = { ...livePrefs(), showLeft: true, showForecast: false };
   return cardModel({ claude: { report, lastGood: report, installed: true } }, NOW, [claude], prefs).groups[0];
 };
 
@@ -306,12 +308,17 @@ const lim = (windows, at = NOW) => ({ report: okReport("x", at, windows, "pro"),
 const spend = (today, week, at = NOW) => ({ report: spendReport("y", at, today, week), lastGood: spendReport("y", at, today, week), installed: true });
 const NONE = { report: null, lastGood: null, installed: null };
 const GONE = { report: null, lastGood: null, installed: false };
-const stripBar = (m) => ({ ...m, groups: m.groups.map((g) => ({ ...g, segments: g.segments.map(({ runOut, ...seg }) => (assert.equal(runOut, null), seg)) })) });
+const oldSegment = (s) => {
+  const { time, timeShown, timeBrief, ...rest } = s;
+  assert.ok(time == null || (time.icon === "resets" && time.level === null && timeShown != null && timeBrief != null));
+  return { ...rest, text: full(s), brief: brief(s) };
+};
+const stripBar = (m) => ({ ...m, groups: m.groups.map((g) => ({ ...g, segments: g.segments.map(oldSegment) })) });
 
 const strip = (m) => {
   const { arrows, ...rest } = m;
   assert.equal(typeof arrows, "boolean");
-  const row = ({ detailLevel, ...r }) => (assert.equal(detailLevel, null), r);
+  const row = ({ detailIcon, leftIcon, leftLevel, ...r }) => (assert.deepEqual([detailIcon, leftLevel, leftIcon], [null, null, r.left ? "resets" : null]), r);
   return { ...rest, groups: rest.groups.map(({ kind, folded, summary, foldedLabel, ...g }) => (assert.equal(kind, "limits"), assert.equal(folded, false), { ...g, rows: g.rows.map(row) })) };
 };
 

@@ -1,11 +1,13 @@
 import { div, image, svg } from "gpui-kit";
+import { h_flex } from "gpui-base";
 import { PROVIDERS } from "../providers/index.js";
 import { MOD } from "../lib/mod.js";
 
 export const NO_READING = "—";
 export const SESSION_TITLE = "This session";
 export const DIMMED = 0.55;
-export const LEFT_COLUMN_W = 48;
+export const LEFT_COLUMN_W = 60;
+export const TIME_ICON_SIZE = 10;
 export const PERCENT_COLUMN_W = 36;
 export const ICON_SIZE = 13;
 
@@ -47,6 +49,12 @@ export function iconButton({ id, icon, label, enabled, onClick }, t) {
   return div().id(id).size(24).rounded(5).flex().items_center().justify_center().tooltip(label)
     .when(enabled, (e) => e.cursor_pointer().hover((s) => s.bg(t.hover)).on_click((_e, cx) => onClick(cx)))
     .child(svg(modIcon(icon)).size(14).text_color(enabled ? t.muted : t.dim));
+}
+
+export function timeCell(icon, text, color) {
+  return h_flex().gap(3).items_center().flex_none().whitespace_nowrap().text_color(color)
+    .when(icon != null, (e) => e.child(svg(modIcon(icon)).size(TIME_ICON_SIZE).text_color(color)))
+    .child(text);
 }
 
 export function numberCell(width, text) {

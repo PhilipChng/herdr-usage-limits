@@ -52,15 +52,19 @@ function runOut(w, asOf) {
 export function forecast(w, asOf, now) {
   const r = runOut(w, asOf);
   if (!r) return null;
-  if (r.at < w.resetsAt) return r.at > now ? { text: `Runs out in ${timeLeft(Math.round(r.at - now))}`, warn: true } : null;
-  if (r.reserve < ON_PACE_POINTS) return { text: "On pace", warn: false };
+  if (r.at < w.resetsAt) return r.at > now ? { kind: "out", sec: Math.round(r.at - now) } : null;
+  if (r.reserve < ON_PACE_POINTS) return { kind: "pace" };
   const spare = Math.round((r.reserve / 100) * w.durationSec);
-  return { text: spare < w.resetsAt - now ? `${timeLeft(spare)} to spare` : "Lasts until reset", warn: false };
+  return spare < w.resetsAt - now ? { kind: "spare", sec: spare } : { kind: "lasts" };
 }
 
-export function runOutSoon(w, asOf, now) {
-  const r = runOut(w, asOf);
-  return r && r.at < w.resetsAt && r.at > now ? `out ${timeLeft(Math.round(r.at - now)).split(" ")[0]}` : null;
+const HOT_RUN_OUT_S = 3600;
+
+export function nextTime(w, now, f) {
+  if (f?.kind === "out") return { icon: "runs-out", text: timeLeft(f.sec), brief: timeLeft(f.sec).split(" ")[0], level: f.sec < HOT_RUN_OUT_S ? "hot" : "warn" };
+  if (w.resetsAt == null) return null;
+  const text = timeLeft(w.resetsAt - now);
+  return { icon: "resets", text, brief: text, level: null };
 }
 
 export function ago(epoch, now) {

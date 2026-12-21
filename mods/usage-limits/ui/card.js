@@ -1,6 +1,6 @@
 import { div, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { DIMMED, LEFT_COLUMN_W, NO_READING, PERCENT_COLUMN_W, activeAccountDot, levelColor, limitNumberColor, modIcon, numberCell, providerIcon, usageBar } from "./kit.js";
+import { DIMMED, LEFT_COLUMN_W, NO_READING, PERCENT_COLUMN_W, activeAccountDot, levelColor, limitNumberColor, modIcon, numberCell, providerIcon, timeCell, usageBar } from "./kit.js";
 
 const PANEL_BAR_W = 110;
 const FOLDED_BAR_W = 44;
@@ -13,7 +13,10 @@ const DETAIL_W = PANEL_BAR_W + 8 + PERCENT_COLUMN_W + 8 + LEFT_COLUMN_W;
 
 const detailLine = (r, t) => h_flex()
   .child(div().flex_1())
-  .child(div().w(DETAIL_W).flex_none().text_size(11).text_color(r.detailLevel ? levelColor(r.detailLevel, t) : t.dim).truncate().child(r.detail));
+  .child(h_flex().w(DETAIL_W).flex_none().text_size(11).child(timeCell(r.detailIcon, r.detail, t.dim)));
+
+const leftCell = (r, t) => div().w(LEFT_COLUMN_W).flex_none().flex().justify_end().text_size(11)
+  .child(timeCell(r.leftIcon, r.left, r.leftLevel ? levelColor(r.leftLevel, t) : t.dim));
 
 function cardRow(r, providerId, t) {
   return v_flex().gap(3)
@@ -22,7 +25,7 @@ function cardRow(r, providerId, t) {
       .child(div().flex_1().min_w(0).truncate().text_color(t.muted).child(r.long))
       .child(usageBar(PANEL_BAR_W, r.fill, r.tick, levelColor(r.level, t), t))
       .child(numberCell(PERCENT_COLUMN_W, r.percent).text_color(limitNumberColor(r.level, r.percent, t)))
-      .child(numberCell(LEFT_COLUMN_W, r.left).text_size(11).text_color(t.dim)))
+      .child(leftCell(r, t)))
     .when(r.detail !== "", (e) => e.child(detailLine(r, t)));
 }
 
@@ -61,7 +64,7 @@ function foldedNumbers(g, s, t) {
   return h_flex().gap(8).items_center().flex_none()
     .when(!g.failed, (e) => e.child(div().opacity(opacity).child(usageBar(FOLDED_BAR_W, s.fill, s.tick, levelColor(s.level, t), t))))
     .child(numberCell(PERCENT_COLUMN_W, s.percent).opacity(opacity).text_color(limitNumberColor(s.level, s.percent, t)))
-    .child(numberCell(LEFT_COLUMN_W, s.left).opacity(opacity).text_size(11).text_color(t.dim));
+    .child(leftCell(s, t).opacity(opacity));
 }
 
 function groupWithoutSummary(g, head, panel) {
@@ -80,8 +83,7 @@ export function limitsGroup(g, arrows, panel) {
   const { t } = panel;
   return v_flex().gap(8).child(head
     .child(g.failed ? failure(g.status, t) : rightLabel(g.foldedLabel ?? s.long, t))
-    .child(foldedNumbers(g, s, t)))
-    .when(s.detailLevel != null, (e) => e.child(div().text_size(11).text_color(levelColor(s.detailLevel, t)).truncate().child(s.detail)));
+    .child(foldedNumbers(g, s, t)));
 }
 
 export function spendLine(g, t) {

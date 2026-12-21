@@ -41,20 +41,27 @@ key and, when there is none, OpenCode's own sign-in.
   (`icons/opencode.svg`, `icons/pi.svg`), a dim `today` and the number
   (`today 240k`). No bar, tick or percent.
 - Colors by percent: under 70 `ansi2` (green), 70–89 `ansi3` (amber), 90+
-  `ansi1` (red). Amber and red also color the text and add the time to reset:
-  `92% · 38m`, `74% · 2d 10h`. With "Always show time to reset" ticked, green
-  windows add it too.
+  `ansi1` (red). Amber and red windows add one time after the percent, 5px
+  apart: a 10px `icons/resets.svg` (a circular arrow) and the time to reset,
+  both `dim` (`92% ↻ 38m`). A window that runs out before its reset (see the
+  run-out estimate below) shows the run-out time instead, whatever its color:
+  a 10px `icons/runs-out.svg` (an hourglass) and the time, both in the warn
+  color, or the hot color under an hour (`40% ⌛ 1d 12h`). With "Always show
+  time to reset" ticked, green windows add their time too. At the briefest
+  density only amber and red windows and those that run out keep their time,
+  a run-out time as its largest unit (`⌛ 12h`).
 - With "Show percent left" ticked, every limit shows what's left instead, on
   the bar and in the panel: the percent is `100 − used` (never below 0), the
   bar fill drains with it, and the tick sits at the share of the window's time
   still to go, so a bar shorter than its tick is running out too fast. Colors,
-  the time to reset and the tightest window still follow the percent used:
-  92% used reads `8% · 38m` in red. The tick's hint speaks the same way
+  the time and the tightest window still follow the percent used:
+  92% used reads `8% ↻ 38m`, the 8% in red. The tick's hint speaks the same way
   (`Tick: 34% of the time is left. You have 26% left, so you're on pace.`).
 - Hover the limits: one panel above the bar, the only way in (no click), right-aligned, after 350 ms. Each
   provider with its plan as a small badge and "updated N min ago", then one
-  line per window: its long name, a bar with the tick, the percent and the
-  time to reset. The percent always wears its color, green included. Resting
+  line per window: its long name, a bar with the tick, the percent and, in a
+  60px right-aligned column, the same one time as on the bar, with its icon
+  and color (`↻ 2h 40m` grey, or `⌛ 1d 4h` amber). The percent always wears its color, green included. Resting
   on a line shows what its tick means, in its own numbers (`Tick: 66% of the
   time has passed. You've used 74%, so you're on pace.`). By
   default it shows everything, whatever is hidden from the bar. A failing
@@ -88,19 +95,21 @@ key and, when there is none, OpenCode's own sign-in.
   under it, 11px, starting under the bar and running to the right edge: the run-out time at the
   window's average pace since it opened (used percent over time since reset
   minus duration), paced from the reading's `observedAt` and counted down to
-  now. Before the reset: `Runs out in 1d 4h` in the warn color. Otherwise,
-  `dim`: the reserve (share of time passed minus share used) as time,
+  now. Before the reset, the row's time is the run-out time (above) and this
+  line says when it resets: `↻ resets in 5d 0h`, `dim`. Otherwise, `dim`: the
+  reserve (share of time passed minus share used) as time,
   `2d 9h to spare`; `On pace` under 3 points; `Lasts until reset` when the spare
   time is longer than the time to reset. Nothing in the first 5% of a window,
   at 0% or 100% used, without a reset or duration, once the run-out time has
   passed, or while the provider's report isn't ok or is stale (its last good
-  reading is shown, but its pace is out of date). A folded line shows only a
-  `Runs out` warning, under it, for its tightest window.
+  reading is shown, but its pace is out of date); then the time is the reset.
+  A folded line shows its tightest window's time, run-out or reset, and no
+  line under it.
 - Bar: with "Run-out warning on the bar" ticked (on by default), a limit
   that runs out before its reset, by the same estimate and under the same
-  conditions as the panel's, adds `out 12h` (its largest unit only), 10.5px in
-  the warn color, after its number, at every density but the briefest; its
-  width counts when the density is chosen.
+  conditions as the panel's, shows its run-out time as its one time (above);
+  unticked, the bar's time is always the reset. The time and its icon count
+  in the width when the density is chosen, as much as ` · 38m` did.
 - A window whose panel box is unticked leaves the panel, rows and folded line
   alike; the folded line is then the tightest of the windows left. It stays on
   the bar unless its bar box is unticked too.

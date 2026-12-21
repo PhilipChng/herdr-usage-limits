@@ -1,6 +1,6 @@
 import { div, svg } from "gpui-kit";
 import { HoverCard, h_flex } from "gpui-base";
-import { DIMMED, ICON_SIZE, activeAccountDot, divider, levelColor, limitNumberColor, modIcon, providerIcon, sessionNumberColor, usageBar } from "./kit.js";
+import { DIMMED, ICON_SIZE, activeAccountDot, divider, levelColor, limitNumberColor, modIcon, providerIcon, sessionNumberColor, timeCell, usageBar } from "./kit.js";
 import { DENSITY } from "../lib/view.js";
 import { PANEL_CLOSE_DELAY_MS } from "../lib/mod.js";
 
@@ -23,9 +23,11 @@ function segment(s, density, t) {
   return h_flex().gap(5).items_center().flex_none()
     .when(density < DENSITY.NO_LABELS, (e) => e.child(label(s.short, t)))
     .when(density === DENSITY.FULL, (e) => e.child(usageBar(BAR_W, s.fill, s.tick, levelColor(s.level, t), t)))
-    .child(div().whitespace_nowrap().text_color(limitNumberColor(s.level, s.text, t)).child(density === DENSITY.BRIEF ? s.brief : s.text))
-    .when(s.runOut != null && density < DENSITY.BRIEF, (e) => e.child(div().whitespace_nowrap().text_size(10.5).text_color(levelColor("warn", t)).child(s.runOut)));
+    .child(div().whitespace_nowrap().text_color(limitNumberColor(s.level, s.text, t)).child(s.text))
+    .when(density === DENSITY.BRIEF ? s.timeBrief : s.timeShown, (e) => e.child(segmentTime(s.time, density, t)));
 }
+
+const segmentTime = (time, density, t) => timeCell(time.icon, density === DENSITY.BRIEF ? time.brief : time.text, time.level ? levelColor(time.level, t) : t.dim);
 
 function spendSegment(today, t) {
   return h_flex().gap(5).items_center().flex_none()

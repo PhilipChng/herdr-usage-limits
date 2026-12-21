@@ -1,4 +1,4 @@
-import { timeLeft, level, pace, ago, tokens, forecast, runOutSoon } from "./format.js";
+import { timeLeft, level, pace, ago, tokens, forecast, nextTime } from "./format.js";
 import { isShown, inPanel, inPanelWindow, isFolded, spendOnBar, effectivePrefs } from "./prefs.js";
 import { PROVIDERS } from "../providers/index.js";
 
@@ -20,22 +20,23 @@ const shownTick = (elapsed, showLeft) => (elapsed != null && showLeft ? 1 - elap
 
 export function segmentView(w, now, showResetTime = false, showLeft = false, asOf = null) {
   if (passed(w, now)) {
-    return { id: w.id, short: w.short, text: NO_READING, brief: NO_READING, level: "ok", fill: 0, tick: null, expired: true, runOut: null };
+    return { id: w.id, short: w.short, text: NO_READING, level: "ok", fill: 0, tick: null, expired: true, time: null, timeShown: false, timeBrief: false };
   }
   const lv = level(w.percent);
-  const timeToReset = w.resetsAt != null ? ` · ${timeLeft(w.resetsAt - now)}` : "";
+  const time = nextTime(w, now, asOf != null ? forecast(w, asOf, now) : null);
+  const urgent = time != null && (lv !== "ok" || time.icon === "runs-out");
   const percent = shownPercent(w.percent, showLeft);
-  const brief = `${percent}%${lv !== "ok" ? timeToReset : ""}`;
   return {
     id: w.id,
     short: w.short,
-    text: showResetTime ? `${percent}%${timeToReset}` : brief,
-    brief,
+    text: `${percent}%`,
     level: lv,
     fill: fillOf(percent),
     tick: shownTick(pace(w, now)?.elapsed ?? null, showLeft),
     expired: false,
-    runOut: asOf != null ? runOutSoon(w, asOf, now) : null,
+    time,
+    timeShown: urgent || (time != null && showResetTime),
+    timeBrief: urgent,
   };
 }
 
@@ -49,15 +50,19 @@ function tickHint(percent, p, showLeft) {
   return `Tick: ${Math.round(p.elapsed * 100)}% of the time has passed.\nYou've used ${percent}%, so ${VERDICT[p.verdict]}.`;
 }
 
-const forecastDetail = (w, asOf, now, show) => {
-  const f = show ? forecast(w, asOf, now) : null;
-  return f ? { detail: f.text, detailLevel: f.warn ? "warn" : null } : { detail: "", detailLevel: null };
-};
+const LASTING = { pace: () => "On pace", spare: (f) => `${timeLeft(f.sec)} to spare`, lasts: () => "Lasts until reset" };
+
+function forecastDetail(w, now, f) {
+  if (f?.kind === "out") return { detail: `resets in ${timeLeft(w.resetsAt - now)}`, detailIcon: "resets" };
+  return { detail: f ? LASTING[f.kind](f) : "", detailIcon: null };
+}
 
 function cardRow(w, now, showLeft = false, asOf = null, showForecast = false) {
   if (passed(w, now)) {
-    return { id: w.id, long: w.long, percent: NO_READING, level: "ok", fill: 0, tick: null, hint: null, left: "", detail: "reset, waiting for a new reading", detailLevel: null };
+    return { id: w.id, long: w.long, percent: NO_READING, level: "ok", fill: 0, tick: null, hint: null, left: "", leftIcon: null, leftLevel: null, detail: "reset, waiting for a new reading", detailIcon: null };
   }
+  const f = showForecast ? forecast(w, asOf, now) : null;
+  const time = nextTime(w, now, f);
   const p = pace(w, now);
   const percent = shownPercent(w.percent, showLeft);
   return {
@@ -68,8 +73,10 @@ function cardRow(w, now, showLeft = false, asOf = null, showForecast = false) {
     fill: fillOf(percent),
     tick: shownTick(p?.elapsed ?? null, showLeft),
     hint: tickHint(w.percent, p, showLeft),
-    left: w.resetsAt != null ? timeLeft(w.resetsAt - now) : "",
-    ...forecastDetail(w, asOf, now, showForecast),
+    left: time?.text ?? "",
+    leftIcon: time?.icon ?? null,
+    leftLevel: time?.level ?? null,
+    ...forecastDetail(w, now, f),
   };
 }
 
@@ -239,10 +246,16 @@ const LABEL_GAP_W = 8;
 
 const spendWidth = (g) => LABEL_GAP_W + LABEL_CHAR_W * "today".length + CHAR_W * g.spend.length + GAP_W;
 
-const runOutWidth = (s, density) => (s.runOut != null && density < DENSITY.BRIEF ? LABEL_GAP_W + LABEL_CHAR_W * s.runOut.length : 0);
+const TIME_ICON_W = 13;
+
+function timeWidth(s, density) {
+  const brief = density === DENSITY.BRIEF;
+  if (!(brief ? s.timeBrief : s.timeShown)) return 0;
+  return LABEL_GAP_W + TIME_ICON_W + CHAR_W * (brief ? s.time.brief : s.time.text).length;
+}
 
 function segmentWidth(s, density) {
-  const text = CHAR_W * (density === DENSITY.BRIEF ? s.brief : s.text).length + GAP_W + runOutWidth(s, density);
+  const text = CHAR_W * s.text.length + GAP_W + timeWidth(s, density);
   if (density >= DENSITY.NO_LABELS) return text;
   const label = LABEL_GAP_W + LABEL_CHAR_W * s.short.length;
   return density === DENSITY.NO_BARS ? label + text : label + SEGMENT_BAR_W + text;
