@@ -15,22 +15,25 @@ const isSpend = (p) => p.kind === "spend";
 const usedThisWeek = (reading) => reading?.spend?.week > 0;
 const isStale = (reading, now) => now - reading.observedAt > STALE_AFTER_S;
 const shownReading = (st) => (st?.report?.status === "ok" ? st.report : st?.lastGood ?? null);
+const shownPercent = (percent, showLeft) => (showLeft ? Math.max(0, 100 - percent) : percent);
+const shownTick = (elapsed, showLeft) => (elapsed != null && showLeft ? 1 - elapsed : elapsed);
 
-export function segmentView(w, now, showResetTime = false) {
+export function segmentView(w, now, showResetTime = false, showLeft = false) {
   if (passed(w, now)) {
     return { id: w.id, short: w.short, text: NO_READING, brief: NO_READING, level: "ok", fill: 0, tick: null, expired: true };
   }
   const lv = level(w.percent);
   const timeToReset = w.resetsAt != null ? ` · ${timeLeft(w.resetsAt - now)}` : "";
-  const brief = `${w.percent}%${lv !== "ok" ? timeToReset : ""}`;
+  const percent = shownPercent(w.percent, showLeft);
+  const brief = `${percent}%${lv !== "ok" ? timeToReset : ""}`;
   return {
     id: w.id,
     short: w.short,
-    text: showResetTime ? `${w.percent}%${timeToReset}` : brief,
+    text: showResetTime ? `${percent}%${timeToReset}` : brief,
     brief,
     level: lv,
-    fill: fillOf(w.percent),
-    tick: pace(w, now)?.elapsed ?? null,
+    fill: fillOf(percent),
+    tick: shownTick(pace(w, now)?.elapsed ?? null, showLeft),
     expired: false,
   };
 }
@@ -39,24 +42,26 @@ const capitalized = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const VERDICT = { "on pace": "you're on pace", ahead: "you're using it up too fast", under: "you have room to spare" };
 
-function tickHint(percent, p) {
+function tickHint(percent, p, showLeft) {
   if (!p) return null;
+  if (showLeft) return `Tick: ${Math.round((1 - p.elapsed) * 100)}% of the time is left.\nYou have ${shownPercent(percent, true)}% left, so ${VERDICT[p.verdict]}.`;
   return `Tick: ${Math.round(p.elapsed * 100)}% of the time has passed.\nYou've used ${percent}%, so ${VERDICT[p.verdict]}.`;
 }
 
-function cardRow(w, now) {
+function cardRow(w, now, showLeft = false) {
   if (passed(w, now)) {
     return { id: w.id, long: w.long, percent: NO_READING, level: "ok", fill: 0, tick: null, hint: null, left: "", detail: "reset, waiting for a new reading" };
   }
   const p = pace(w, now);
+  const percent = shownPercent(w.percent, showLeft);
   return {
     id: w.id,
     long: w.long,
-    percent: `${w.percent}%`,
+    percent: `${percent}%`,
     level: level(w.percent),
-    fill: fillOf(w.percent),
-    tick: p?.elapsed ?? null,
-    hint: tickHint(w.percent, p),
+    fill: fillOf(percent),
+    tick: shownTick(p?.elapsed ?? null, showLeft),
+    hint: tickHint(w.percent, p, showLeft),
     left: w.resetsAt != null ? timeLeft(w.resetsAt - now) : "",
     detail: "",
   };
@@ -136,10 +141,10 @@ function limitsGroup(p, st, now, prefs) {
     providerId: p.id, name: p.name, icon: p.icon,
     plan,
     ...(report ? readingStatus(report, lastGood, now) : LOADING),
-    rows: report ? windows.map((w) => cardRow(w, now)) : [],
+    rows: report ? windows.map((w) => cardRow(w, now, prefs.showLeft)) : [],
     kind: "limits",
     folded: isFolded(prefs, p.id),
-    summary: report && closest ? cardRow(closest, now) : null,
+    summary: report && closest ? cardRow(closest, now, prefs.showLeft) : null,
     foldedLabel: foldedLabel(p.name, plan, closest),
   };
 }
@@ -197,7 +202,7 @@ function limitsBarGroup(p, st, now, prefs, active) {
   const { mark, source } = barReading(st?.report ?? null, st?.lastGood ?? null);
   const segments = (source?.windows ?? [])
     .filter((w) => isShown(prefs, p.id, w.id, w.offBarByDefault === true))
-    .map((w) => segmentView(w, now, prefs.showResetTime));
+    .map((w) => segmentView(w, now, prefs.showResetTime, prefs.showLeft));
   const dim = mark === FAILED_MARK || (source != null && isStale(source, now));
   return { providerId: p.id, name: p.name, icon: p.icon, mark, dim, segments, ...tagged(p), ...marked(p, active) };
 }

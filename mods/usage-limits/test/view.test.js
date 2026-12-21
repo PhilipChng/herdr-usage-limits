@@ -134,6 +134,36 @@ test("barModel: applies showResetTime from prefs", () => {
   assert.ok(!texts(PREFS).some((t) => t.includes(" · ")));
 });
 
+test("showLeft: a segment shows what's left, its bar drains and its tick counts the time left", () => {
+  const s = segmentView(W({ percent: 30 }), NOW, false, true);
+  assert.equal(s.text, "70%");
+  assert.equal(s.fill, 0.7);
+  assert.ok(Math.abs(s.tick - (1 - 0.6548)) < 0.001);
+});
+
+test("showLeft: the colour and the time to reset still follow what's used", () => {
+  const s = segmentView(W({ percent: 92, resetsAt: NOW + 38 * 60, durationSec: 18000 }), NOW, false, true);
+  assert.deepEqual([s.text, s.brief, s.level], ["8% · 38m", "8% · 38m", "hot"]);
+  assert.equal(segmentView(W(), NOW, true, true).text, "50% · 2d 10h");
+});
+
+test("showLeft: over 100% used shows 0% left, and a passed window stays '—'", () => {
+  assert.deepEqual([segmentView(W({ percent: 104 }), NOW, false, true).text, segmentView(W({ percent: 104 }), NOW, false, true).fill], ["0% · 2d 10h", 0]);
+  const s = segmentView(W({ percent: 95, resetsAt: NOW - 1 }), NOW, false, true);
+  assert.deepEqual([s.text, s.fill, s.tick], ["—", 0, null]);
+});
+
+test("showLeft: a window with no known period has no tick either way", () => {
+  assert.equal(segmentView(W({ resetsAt: null, durationSec: null }), NOW, false, true).tick, null);
+});
+
+test("barModel: applies showLeft from prefs", () => {
+  const texts = (prefs) => barModel(STATES(), prefs, NOW).groups[0].segments.map((s) => s.text);
+  const used = texts(PREFS);
+  const left = texts({ ...PREFS, showLeft: true });
+  assert.deepEqual(left, used.map((t) => t.replace(/^(\d+)%/, (_m, n) => `${100 - Number(n)}%`)));
+});
+
 test("chooseDensity: times of calm windows go last, so providers still fit", () => {
   const on = barModel(STATES(), { ...PREFS, showResetTime: true }, NOW);
   assert.equal(chooseDensity(on, 2000), 0);
@@ -167,6 +197,31 @@ test("cardModel: a row's hint explains its tick with its own numbers", () => {
   assert.equal(hintFor({ percent: 70, ...sixtyFivePercentOfWeekGone }), "Tick: 65% of the time has passed.\nYou've used 70%, so you're on pace.");
   assert.equal(hintFor({ percent: 92, ...sixtyFivePercentOfWeekGone }), "Tick: 65% of the time has passed.\nYou've used 92%, so you're using it up too fast.");
   assert.equal(hintFor({ percent: 20, ...sixtyFivePercentOfWeekGone }), "Tick: 65% of the time has passed.\nYou've used 20%, so you have room to spare.");
+});
+
+const leftRow = (w) => {
+  const report = { status: "ok", plan: null, observedAt: NOW, source: "x", windows: [W(w)] };
+  const prefs = { ...livePrefs(), showLeft: true };
+  return cardModel({ claude: { report, lastGood: report, installed: true } }, NOW, [claude], prefs).groups[0];
+};
+
+test("cardModel showLeft: a row shows what's left with a draining bar, coloured by what's used", () => {
+  const r = leftRow({ percent: 74 }).rows[0];
+  assert.deepEqual([r.percent, r.level, r.fill], ["26%", "warn", 0.26]);
+  assert.ok(Math.abs(r.tick - (1 - 0.6548)) < 0.001);
+  assert.equal(r.left, "2d 10h");
+});
+
+test("cardModel showLeft: the hint speaks in time left and percent left", () => {
+  const sixtyFivePercentOfWeekGone = { resetsAt: NOW + 0.35 * 604800, durationSec: 604800 };
+  assert.equal(leftRow({ percent: 92, ...sixtyFivePercentOfWeekGone }).rows[0].hint, "Tick: 35% of the time is left.\nYou have 8% left, so you're using it up too fast.");
+  assert.equal(leftRow({ percent: 20, ...sixtyFivePercentOfWeekGone }).rows[0].hint, "Tick: 35% of the time is left.\nYou have 80% left, so you have room to spare.");
+});
+
+test("cardModel showLeft: the folded summary is still the window closest to running out, shown as left", () => {
+  const report = { status: "ok", plan: null, observedAt: NOW, source: "x", windows: [W({ id: "a", percent: 20 }), W({ id: "b", percent: 80 })] };
+  const g = cardModel({ claude: { report, lastGood: report, installed: true } }, NOW, [claude], { ...livePrefs(), showLeft: true }).groups[0];
+  assert.deepEqual([g.summary.id, g.summary.percent], ["b", "20%"]);
 });
 
 test("cardModel: no tick, no hint", () => {

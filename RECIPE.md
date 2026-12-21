@@ -43,6 +43,13 @@ key and, when there is none, OpenCode's own sign-in.
   `ansi1` (red). Amber and red also color the text and add the time to reset:
   `92% · 38m`, `74% · 2d 10h`. With "Always show time to reset" ticked, green
   windows add it too.
+- With "Show percent left" ticked, every limit shows what's left instead, on
+  the bar and in the panel: the percent is `100 − used` (never below 0), the
+  bar fill drains with it, and the tick sits at the share of the window's time
+  still to go, so a bar shorter than its tick is running out too fast. Colors,
+  the time to reset and the tightest window still follow the percent used:
+  92% used reads `8% · 38m` in red. The tick's hint speaks the same way
+  (`Tick: 34% of the time is left. You have 26% left, so you're on pace.`).
 - Hover the limits: one panel above the bar, the only way in (no click), right-aligned, after 350 ms. Each
   provider with its plan as a small badge and "updated N min ago", then one
   line per window: its long name, a bar with the tick, the percent and the
@@ -91,7 +98,8 @@ key and, when there is none, OpenCode's own sign-in.
   and `Panel` at the right edge; a row per provider with a bar box on the left
   and a panel box at the right end, and, under it, a bar box per window; for
   OpenCode and Pi the left box is "today's tokens on the bar"; "Always show
-  time to reset" (off by default); "Show bars" (on by default, off leaves
+  time to reset" (off by default); "Show percent left" (off by default);
+  "Show bars" (on by default, off leaves
   numbers only); "This session" with its own panel box, and its rows for the
   bar; a footnote on where data comes from. ← swaps back, and it opens on
   limits again next time. ↻ has a 30 s cooldown.
@@ -370,6 +378,8 @@ key and, when there is none, OpenCode's own sign-in.
   lists, so anything new shows by itself, except windows marked
   `offBarByDefault`, opt-in like session numbers on the bar. `showResetTime`:
   every window shows its time to reset, not only amber and red ones.
+  `showLeft`: limits show the percent left, with the fill and tick turned
+  around to match; levels and the tightest window still use the percent used.
 
 ## Code
 

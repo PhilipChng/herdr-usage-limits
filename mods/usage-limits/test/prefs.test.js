@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { effectivePrefs, inPanel, isFolded, isOnBar, isShown, spendOnBar, toggleFolded, toggleOnBar, togglePanel, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
+import { effectivePrefs, inPanel, isFolded, isOnBar, isShown, spendOnBar, toggleFolded, toggleOnBar, togglePanel, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
 
 test("layout presets apply until saved prefs exist", () => {
   const props = { hidden: ["codex"], hiddenWindows: ["claude:session"] };
-  assert.deepEqual(effectivePrefs(null, props), { hidden: ["codex"], hiddenWindows: ["claude:session"], shownWindows: [], showResetTime: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs({ hidden: [], hiddenWindows: [] }, props), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs(null, {}), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs(undefined, undefined), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(null, props), { hidden: ["codex"], hiddenWindows: ["claude:session"], shownWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs({ hidden: [], hiddenWindows: [] }, props), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(null, {}), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(undefined, undefined), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
 });
 
 test("anything not listed is shown, including new windows", () => {
@@ -43,6 +43,25 @@ test("toggleShowResetTime round-trips and doesn't mutate", () => {
   assert.equal(p0.showResetTime, false);
   assert.deepEqual(p1.hidden, ["codex"]);
   assert.equal(toggleShowResetTime(p1).showResetTime, false);
+});
+
+test("percent left is off by default and a layout can preset it", () => {
+  assert.equal(effectivePrefs(null, {}).showLeft, false);
+  assert.equal(effectivePrefs(null, { showLeft: true }).showLeft, true);
+  assert.equal(effectivePrefs(null, { showLeft: "yes" }).showLeft, false);
+  assert.equal(effectivePrefs({ hidden: [] }, { showLeft: true }).showLeft, false, "saved prefs win");
+});
+
+test("toggleShowLeft round-trips, doesn't mutate, and other toggles keep it", () => {
+  const p0 = effectivePrefs({ hidden: ["codex"] }, null);
+  const p1 = toggleShowLeft(p0);
+  assert.equal(p1.showLeft, true);
+  assert.equal(p0.showLeft, false);
+  assert.deepEqual(p1.hidden, ["codex"]);
+  assert.equal(toggleShowLeft(p1).showLeft, false);
+  for (const q of [toggleProvider(p1, "codex"), toggleWindow(p1, "claude", "session"), toggleShowResetTime(p1), toggleShowBars(p1), togglePanel(p1, "pi"), toggleFolded(p1, "claude")]) {
+    assert.equal(q.showLeft, true);
+  }
 });
 
 test("hiding a provider or window keeps the reset time choice", () => {

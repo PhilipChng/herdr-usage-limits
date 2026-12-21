@@ -124,6 +124,7 @@ remembered across restarts.
 - **Antigravity** is on by default when `agy` is installed: Gemini's 5-hour and weekly. Its `others` limits are in the panel and off the bar until you tick them.
 - **OpenCode and Pi** put today's tokens on the bar: `today 240k`. They're off the bar by default, unless no provider with limits has any numbers; then they're on.
 - **Always show time to reset** adds the time to every limit, green ones too.
+- **Show percent left** shows what's left instead of what's used: `94%` left rather than `6%` used. The bar drains instead of filling, and the tick moves to the time still left, so a bar shorter than its tick is running out too fast. Colors still warn by what's used.
 - **Show bars** keeps a bar beside each limit. Untick it for numbers only.
 - **This session** puts the numbers on the bar: `ctx` for context, then calls and compactions, each with its icon.
 

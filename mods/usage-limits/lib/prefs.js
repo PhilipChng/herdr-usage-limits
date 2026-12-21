@@ -5,6 +5,7 @@ const normalize = (p) => ({
   hiddenWindows: listOf(p, "hiddenWindows"),
   shownWindows: listOf(p, "shownWindows"),
   showResetTime: p?.showResetTime === true,
+  showLeft: p?.showLeft === true,
   showBars: p?.showBars !== false,
   otherMachines: p?.otherMachines === true,
   sessionOnBar: listOf(p, "sessionOnBar"),
@@ -40,6 +41,10 @@ export function toggleWindow(prefs, providerId, windowId, offBarByDefault = fals
 
 export function toggleShowResetTime(prefs) {
   return { ...normalize(prefs), showResetTime: !prefs.showResetTime };
+}
+
+export function toggleShowLeft(prefs) {
+  return { ...normalize(prefs), showLeft: !prefs.showLeft };
 }
 
 export function toggleShowBars(prefs) {

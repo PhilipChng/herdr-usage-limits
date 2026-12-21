@@ -85,6 +85,7 @@ export function settingsPanel(canGoBack, states, panel) {
     .child(v_flex().gap(1).children(settingsRows(prefs, states, panel.providers).flatMap((row) => providerChecks(row, act, t))))
     .child(rule(t))
     .child(check({ id: "opt-reset-time", on: prefs.showResetTime, label: [text("Always show time to reset", t.foreground)], onToggle: act.toggleResetTime }, t))
+    .child(check({ id: "opt-left", on: prefs.showLeft, label: [text("Show percent left", t.foreground)], onToggle: act.toggleLeft }, t))
     .child(check({ id: "opt-bars", on: prefs.showBars, label: [text("Show bars", t.foreground)], onToggle: act.toggleBars }, t))
     .child(check({ id: "opt-other-machines", on: prefs.otherMachines, label: [text("Read agents on other machines", t.foreground)], onToggle: act.toggleOtherMachines }, t))
     .child(rule(t))
