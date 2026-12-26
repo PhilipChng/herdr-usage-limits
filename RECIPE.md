@@ -4,8 +4,8 @@ Your Claude Code and Codex subscription limits in the Herdr status bar, always
 in view: every limit window each one reports (5-hour, weekly, per-model weekly
 such as Fable), with a bar, a pace tick, the percent used and, when it gets
 tight, the time to reset. OpenCode and Pi, which have no limits, show the tokens
-they spent today and over 7 days. Hover it for the details and to choose what shows
-on the bar and in the panel. The only credentials it reads are the OpenCode Go
+they spent today and over 7 days. Click it for the details and to choose what shows
+on the bar and in the window. The only credentials it reads are the OpenCode Go
 key and, when there is none, OpenCode's own sign-in.
 
 ![Usage limits](preview.png)
@@ -13,12 +13,12 @@ key and, when there is none, OpenCode's own sign-in.
 ## What you see
 
 - A block at the right end of the status bar (28px high, `chrome` background,
-  1px `border` top line, text 11.8px `muted`), sized by weight next to
+  1px `border` top line, text 12px `muted`), sized by weight next to
   `workspace-status`.
-- One group per provider, Claude first, then Codex; a 1×14px `border` divider
-  between groups. A group: the program icon (`icons/claude.svg`,
+- One group per provider, Claude first, then Codex, 16px apart, no dividers.
+  A group: the program icon (`icons/claude.svg`,
   `icons/codex.svg`, 13px), then one segment per window:
-  - a dim label (10.5px): `5h`, `wk`, `Fable`, …;
+  - a dim label (11px): `5h`, `wk`, `Fable`, …;
   - a 30×4px bar, track `border`, fill = percent used;
   - a 1×8px `foreground` tick at 75% opacity = how much of the window's time
     has passed (pace);
@@ -26,7 +26,7 @@ key and, when there is none, OpenCode's own sign-in.
 - With several Claude accounts (`claudeAccounts`), each is a group of its own,
   in that order, in place of the one Claude group. The first looks as above;
   the others add their short name right after the icon: the name without a
-  leading "Claude", trimmed and lowercased (`Claude Work` → `work`), 10.5px
+  leading "Claude", trimmed and lowercased (`Claude Work` → `work`), 11px
   `foreground` semibold, 4px from the icon. The account the focused terminal's
   Claude Code runs on gets a 6px round `accent` dot before its icon. No
   background around the group. One account or none: no name, no dot.
@@ -34,51 +34,56 @@ key and, when there is none, OpenCode's own sign-in.
   `icons/antigravity.svg`, multicoloured, so drawn as an image like Claude's,
   then `5h` and `wk` for Gemini. Its `others` windows (`others 5h`,
   `others wk`: Claude and GPT run inside Antigravity, on its quota) are off
-  the bar by default, always in the panel (`5-hour · others`,
+  the bar by default, always in the window (`5-hour · others`,
   `Weekly · others`), and a settings box puts them on the bar.
 - OpenCode and Pi come after Codex, when they are on the bar: the icon
   (`icons/opencode.svg`, `icons/pi.svg`), a dim `today` and the number
   (`today 240k`). No bar, tick or percent.
-- Colors by percent: under 70 `ansi2` (green), 70–89 `ansi3` (amber), 90+
-  `ansi1` (red). Amber and red also color the text and add the time to reset:
-  `92% · 38m`, `74% · 2d 10h`. With "Always show time to reset" ticked, green
-  windows add it too.
-- Hover the limits: one panel above the bar, the only way in (no click), right-aligned, after 350 ms. Each
-  provider with its plan as a small badge and "updated N min ago", then one
-  line per window: its long name, a bar with the tick, the percent and the
-  time to reset. The percent always wears its color, green included. Resting
-  on a line shows what its tick means, in its own numbers (`Tick: 66% of the
-  time has passed. You've used 74%, so you're on pace.`). By
-  default it shows everything, whatever is hidden from the bar. A failing
-  provider shows why in red and its last reading dimmed, with its age. ↻
-  refreshes.
+- Colors by percent: under 70 gray, 70–89 `ansi3` (amber), 90+ `ansi1` (red), the
+  same on the bar and in the window. Amber and red also color the text and add
+  the time to reset: `92% · 38m`, `74% · 2d 10h`. With "Always show time to reset"
+  ticked, calm windows add it too.
+- The pointer over the limits does nothing: no window, highlight or tooltip. A
+  click opens the window above the bar, its right edge on the limits' right
+  edge; a second click, a click outside and Esc close it, and the click that
+  closes it doesn't open it again.
+- The window: 420px wide, at most 522px high, lower and narrower when Herdr's
+  window is small, below the bar when the bar is at the top. Its head stays put:
+  the gauge icon and `Limits`, "updated N min ago" (the oldest of the fresh
+  readings shown), ↻ and ⚙. The list under it scrolls.
+- Under the head, per provider, a header (icon, name, plan as a small badge) and a
+  rounded block of rows, 30px each with a 1px line between: a window's long
+  name, a 110px bar with the tick, the percent and the time to reset. Resting on
+  a row shows what its tick means, in its own numbers (`Tick: 66% of the time
+  has passed. You've used 74%, so you're on pace.`). By default it shows
+  everything, whatever is hidden from the bar.
+- The block stays whatever happens; what there is to say is a row in it. Failing:
+  the reason in red, then, if there was a good reading, its age and the same
+  rows dimmed. Loading: `loading…`. A reading older than 15 minutes is dimmed and
+  "updated N min ago" is at the right of its header.
 - A click on a provider's header folds it to one line: icon, name, plan, then
   on the rows' columns the dim long name of its tightest window (highest
   percent, ties to the sooner reset, a passed reset only if it's the only one),
   a short bar with the tick, the percent and the time left. Folded and failing:
-  `! ` and the reason in red where the window's name goes, the reading dimmed.
-  A chevron sits right after the name and plan: always on a folded line and
-  with three providers or more, else only under the pointer, so a Claude +
-  Codex panel shows none at rest. Everything starts open.
-- OpenCode and Pi are one line each in the same list: icon, name, a dim
-  `Tokens today / 7d`, today's number in the percent column, the 7-day number in
-  the time column. They never fold. Failing: `! ` and the reason in red in place
-  of the label, the last numbers dimmed. Installed but unused for 7 days: not
-  shown, on the bar or in the panel.
-- The panel opens with "This session", for the agent in the focused terminal:
-  context (a bar and percent if the window is known, else tokens), calls (the
-  person's messages), compactions and the last one's size. For OpenCode, Pi
-  and Antigravity the second line starts with the agent and its model
-  (`OpenCode · demo-model · 4 calls · 1 compaction`, `Pi · demo-model · 2 calls`);
-  Claude's and Codex's stay as they were.
-  Nothing else focused, no block.
+  the reason in red where the window's name goes, the reading dimmed. A chevron
+  sits right after the name and plan: always on a folded line, else only under
+  the pointer. Everything starts open.
+- OpenCode and Pi have the same header and one row, `Tokens`, with `240k today ·
+  1.9M in 7 days` at the right. They never fold. Installed but unused for 7 days:
+  not shown, on the bar or in the window.
+- The first block is "This session", for the agent in the focused terminal: the
+  folder or title beside it, then calls (the person's messages), compactions and
+  the last one's size, and the context at the right (a bar and percent if the
+  window is known, else tokens). For OpenCode, Pi and Antigravity the second
+  line starts with the agent and its model (`OpenCode · demo-model · 4 calls ·
+  1 compaction`, `Pi · demo-model · 2 calls`). Nothing else focused, no block.
 - Several Claude accounts: each has its own section and plan badge; the one the
   focused session runs on adds, after the badge, a 6px `accent` dot and
-  `this session` (10.5px `accent`), 4px apart. Each is its own row in the
+  `this session` (11px `accent`), 4px apart. Each is its own row in the
   settings.
-- Left boxes are about the bar, right boxes about the panel; a provider on
+- Bar boxes are about the bar, Window boxes about the window; a provider on
   neither isn't fetched, and ticking it again fetches it at once. The session
-  isn't read while its block is out of the panel and none of its numbers is on
+  isn't read while its block is out of the window and none of its numbers is on
   the bar; ticking one of those again reads it at once. Session
   numbers join the bar when ticked (`ctx` with a bar and `24%` when the
   window is known, a calls icon and `32`, a compactions icon and `2`), off by
@@ -87,20 +92,22 @@ key and, when there is none, OpenCode's own sign-in.
   has a reading with a window (its current one or its last good one); that
   default is worked out live, waits until every fetched limits provider has
   answered once, and an explicit click always wins.
-- ⚙ swaps the panel, in place, to settings: a header line, `Bar` on the left
-  and `Panel` at the right edge; a row per provider with a bar box on the left
-  and a panel box at the right end, and, under it, a bar box per window; for
-  OpenCode and Pi the left box is "today's tokens on the bar"; "Always show
-  time to reset" (off by default); "Show bars" (on by default, off leaves
-  numbers only); "This session" with its own panel box, and its rows for the
-  bar; a footnote on where data comes from. ← swaps back, and it opens on
-  limits again next time. ↻ has a 30 s cooldown.
+- ⚙ swaps the window, in place, to settings: a head with ←, `Settings` and the
+  column names `Bar` and `Window`; a row per provider with the two boxes. A
+  provider with windows opens on a click to a row per window with a Bar box (one
+  open at a time; dimmed and dead while the provider is off the bar); for
+  OpenCode and Pi the Bar box is "today's tokens on the bar". "This session" is
+  the last row: its Bar box takes all its numbers off the bar, or puts them all
+  on, and it opens to one row per number. A second block: "Always show time to
+  reset" (off by default), "Show bars" (on by default, off leaves numbers only)
+  and "Read agents on other machines" (off by default). ← swaps back, and the
+  window opens on limits again next time. ↻ has a 30 s cooldown.
 
 ## How it behaves
 
 - Not tied to agent status (working, blocked, done, idle): limits are
   per account, not per agent.
-- Fetches each provider on the bar or in the panel at start and every 5 minutes; redraws every
+- Fetches each provider on the bar or in the window at start and every 5 minutes; redraws every
   minute so countdowns and pace move. A provider with `slowPlan: { args,
   everyS }` (Antigravity) gets `args` added only on start, on Refresh and when
   its last plan ask is `everyS` old (`asksSlowPlan` in `fetch-state.js`); the
@@ -116,20 +123,23 @@ key and, when there is none, OpenCode's own sign-in.
   settings, and re-checked hourly. OpenCode counts as installed when the
   `opencode` CLI is on PATH; Pi when `~/.pi/agent/sessions` exists. One that is
   installed but fails (offline, not signed in, CLI changed) stays with a dim `!`
-  and keeps its last good reading, dimmed, with its age in the panel. Before the
+  and keeps its last good reading, dimmed, with its age in the window. Before the
   first reading: `…`. OpenCode or Pi installed but unused for 7 days is greyed in
   the settings with "no use in 7 days".
 - Readings older than 15 minutes are dimmed (55% opacity).
 - A window whose reset time has passed shows `—` until the next reading: never
   a guessed 0%.
 - Narrow window: bars go first, then labels; percents and providers stay.
-- Everything hidden: a small gauge icon remains, and hovering it opens the panel
-  as usual. With nothing for the panel (no CLI installed, or the session and
-  every provider taken out of it), the panel opens on settings.
+- Everything hidden: a small gauge icon remains, and a click on it opens the
+  window as usual. With nothing for the window (no CLI installed, or the session
+  and every provider taken out of it), it opens on settings.
+- Only the bar asks and reads. The window is a second instance of the same View
+  and shows what the bar left in shared state; ↻, a tick or a Codex choice is
+  written there too, and the bar acts on it.
 - Choices are opt-out lists, so a new window (another model limit) or a CLI
   installed later shows up by itself. The one exception: a window its provider
   marks `offBarByDefault` (agy's `3p-*`, third-party models) is opt-in for the
-  bar, in `shownWindows`; the panel always shows it. Folds and bar/panel choices are stored
+  bar, in `shownWindows`; the window always shows it. Folds and bar/window choices are stored
   and survive a restart; only explicit clicks are stored.
 
 ## Built from
@@ -151,7 +161,7 @@ key and, when there is none, OpenCode's own sign-in.
   changes anything in the settings). `hidden` and `hiddenWindows` mean "hidden from
   the bar"; `shownWindows` lists the windows marked off the bar by default that
   were ticked onto it (`hiddenWindows` doesn't apply to those, and a hidden
-  provider hides them too); `panelHidden` lists providers, and `"session"`, left out of the panel;
+  provider hides them too); `panelHidden` lists providers, and `"session"`, left out of the window;
   `folded` lists folded providers; `spendOnBar` holds an explicit bar choice per
   spend provider. Every key is optional, so older prefs and presets read as before.
   `claudeAccounts: [{ configDir, name?, id? }]` is read once at start and is not a
@@ -164,20 +174,22 @@ key and, when there is none, OpenCode's own sign-in.
   passes it to every model, the settings and the helpers; `PROVIDERS` stays the
   default list.
 - `mods/usage-limits/`:
-  - `main.js`: the View, the one class. It keeps the state (panel, pointer,
-    focused terminal, session read, fetches in flight) and calls the host:
-    `shared`/`setShared` (`usage-limits.state`, `usage-limits.prefs`,
-    `usage-limits.refresh`), `cx.timer.every(60 s)`, `focused()`, `theme()`.
-    At most 12 methods, enforced by eslint.
-  - `actions.js`: what clicks and the pointer do (fold, toggles, refresh,
-    choose or drop a Codex session, hover). Toggles read the prefs at click
-    time, not the ones the panel was drawn with, so two clicks before a redraw
-    both count.
-  - `ui/`: drawing only, from data and actions: `bar.js` (the status bar and
-    the `HoverCard`; keep `close_delay` at 300 ms or more, it's how the pointer
-    reaches the panel), `card.js` (limit groups, folds, spend lines),
-    `panel.js` (the panel, the session block and picker), `settings.js`,
-    `kit.js` (colors, bars, icons). No `herdr` import.
+  - `main.js`: the View, the one class, drawn as the bar or, with `props.view:
+    "window"`, as the window. The bar's instance keeps the state (focused
+    terminal, session read, fetches in flight), the window's only what is open in
+    it. It calls the host: `shared`/`setShared` (`usage-limits.state`,
+    `usage-limits.prefs`, `usage-limits.refresh`, `usage-limits.session`: the
+    session block for the window, `usage-limits.closed`: when the window closed),
+    `cx.timer.every(60 s)` (10 s in the window), `focused()`, `theme()`,
+    `settings()`. At most 12 methods, enforced by eslint.
+  - `actions.js`: what clicks do: `barActions` (open or close the window),
+    `windowActions` (fold, toggles, refresh, choose or drop a Codex session).
+    Toggles read the prefs at click time, not the ones the window was drawn
+    with, so two clicks before a redraw both count.
+  - `ui/`: drawing only, from data, actions and the look: `bar.js` (the status
+    bar), `card.js` (a provider's header, block and folded line), `panel.js` (the
+    limits side of the window, the session block and picker), `settings.js`,
+    `kit.js` (the window's frame, blocks, rows, bars, icons). No `herdr` import.
   - `io/`: `sh.js` runs a helper with `sh`, and on Windows, where Git puts
     `git` on PATH but not its `sh`, with the `sh.exe` next to `git
     --exec-path`, kept for later calls; a timeout is not retried.
@@ -208,7 +220,7 @@ key and, when there is none, OpenCode's own sign-in.
     in to agy to see its limits"; `unreachable` → error, "agy couldn't reach
     Antigravity". A `status` other than `SUCCESS` is an error.
   - `icons/`: the mod's own (`gauge`, `refresh`, `gear`, `back`,
-    `chevron-down`, `chevron-right`); the agents' icons come from Herdr's.
+    `chevron-down`, `chevron-right`, `session`); the agents' icons come from Herdr's.
   - `lib/`: pure, tested with `node --test`: `report.js` (shapes below),
     `format.js` (time, colors, pace), `prefs.js` (opt-out lists, flags, panel,
     folds, spend on the bar), `session.js` (session line and block),
@@ -219,8 +231,14 @@ key and, when there is none, OpenCode's own sign-in.
     and one mode in `session.sh`), `session-binding.js` (an explicit Codex choice), `state.js` (next provider
     state), `fetch-state.js` (what a helper's exit means, whether a fetch
     asks the slow plan, the plan kept between asks), `settings.js` (the
-    settings rows), `view.js` (segments, panel and bar models, tightest
-    window, the spend default, what is fetched, density), `mod.js`.
+    settings rows), `view.js` (segments, window and bar models, tightest
+    window, the spend default, what is fetched, density), `look.js` (colors,
+    sizes and fonts), `place.js` (where the window goes, and whether a press is
+    the one that closed it), `mod.js`.
+  - The look is one object from `lib/look.js`: Herdr's `theme()` and fonts, and,
+    over them, key by key, whatever another mod publishes in
+    `shared("patchbay.ui")` (`color`, `size`, `font`), skipped when its `dark`
+    isn't the current one. Nothing of Patchbay's is imported or required.
   - Layers, enforced by eslint: `lib/` and `providers/` import neither the
     host nor `ui/`; `ui/` doesn't import `herdr`, `io/` or `actions.js`; `io/`
     and `actions.js` don't draw.
@@ -363,7 +381,7 @@ key and, when there is none, OpenCode's own sign-in.
   is null where the agent's log isn't known to record them, which is not 0.
 - Claude account provider: Claude's provider plus `configDir`, `args:
   [configDir]` (passed to its helper) and, from the second account, `tag` (the
-  short name on the bar). Bar and panel groups carry `tag` and `active: true`
+  short name on the bar). Bar and window groups carry `tag` and `active: true`
   only when they have them, so a list without accounts gives the same models.
 - Prefs: as in the presets above, plus `showBars` (each limit has its bar
   when there's room; off, numbers only) and `shownWindows`. Limits are opt-out
@@ -448,9 +466,15 @@ key and, when there is none, OpenCode's own sign-in.
 - `svg()` and `image()` don't follow a symlink out of Herdr's home: icons of a
   symlinked mod draw blank, with no error in `herdr-app status`. Install by
   copying (`npm run install-mod`).
-- A `HoverCard` sits above overlays and can't be closed from a script, so an
-  overlay opened from it ends up underneath: keep settings inside it. It doesn't
-  report closing either: `panelOnEnter` works that out when the pointer returns.
+- The window is `openOverlay({ kind: "popup", frame: "none" })`. Its size is fixed
+  when it opens and its shadow is cut at its edge, so it is made as high as the
+  window can get, with 20px at the sides, and the card inside grows from the
+  bottom. The empty room counts as outside: `ul-outside-*` closes on a click.
+- A click outside a popup closes it on mouse down and still reaches what is under
+  it, so a click on the limits would close the window and open it again: the
+  window writes the time in its `close()`, and a press within 300 ms of it
+  opens nothing (`closedByThisPress`). When two clicks come before a frame, the
+  shell hasn't closed the first window yet: the bar closes it itself.
 - The session must be the focused terminal's, never a guess by folder (two
   agents can share one). `hc get <terminal>` gives `foreground.pid`. Claude:
   `~/.claude/sessions/<pid>.json` has the `sessionId`. Codex: a child
@@ -508,19 +532,16 @@ key and, when there is none, OpenCode's own sign-in.
   also counts the reply's output, so it reads slightly higher.
 - `opencode stats` and `sqlite3` can hang: run them with stdin closed and a
   deadline.
-- Folding: the `HoverCard` is anchored at the bottom and grows upward, so a
-  fold moves the clicked header down by the height of its rows. A folded
-  group takes no more room than its line, chosen over keeping invisible
-  space under it: with little above the header (the top group), the card's
-  top can drop below a still pointer and the card closes; hovering again
-  opens it.
+- Folding: the card is anchored at the bottom and grows upward, so a fold moves
+  the clicked header down by the height of its rows. A folded group takes no
+  more room than its line.
 - A Claude turn with a server tool sums `usage` over all its requests, which
   doubles the context: read the last entry of `usage.iterations`.
 - Claude's `last-prompt` marker repeats within a turn (65 for 19 messages): count
   `user` lines instead, leaving out tool results, meta, compact summaries and
   subagents. Its log has no context window; Codex's `token_count` does.
 - Claude's resets land a fraction of a second before the minute
-  (`13:59:59.6`): round to the minute, or the panel says 13:59.
+  (`13:59:59.6`): round to the minute, or the window says 13:59.
 - `sh missing.sh` exits 127 too; a test for "CLI not found" must also check
   the helper itself ran.
 - Keep the CLI's input there until the reply and kill the CLI after it; a
@@ -570,8 +591,8 @@ key and, when there is none, OpenCode's own sign-in.
 - A running Claude Code keeps `sessions/<pid>.json` in its own config dir only,
   so the dir that has it is the account the session runs on. To mark it with
   two accounts or more, the session is read even when its block is out of the
-  panel and none of its numbers is on the bar (each minute, on a focus change,
-  on hovering after 10 s); then only for Claude Code, never running the helper
+  window and none of its numbers is on the bar (each minute, on a focus change,
+  on opening the window after 10 s); then only for Claude Code, never running the helper
   for another agent.
 - Signed out, `agy -p` opens Google's sign-in page in the browser (seen on
   1.5.17, also with no terminal, `CI` or `NO_BROWSER`): never send `/usage`
@@ -611,11 +632,13 @@ key and, when there is none, OpenCode's own sign-in.
   none of them shows the number.
 - The bar shows the same numbers as Claude Code's `/usage` and Codex's
   `/status`.
-- Hovering opens the panel above the bar and moving onto it keeps it open.
+- A click on the limits opens the window above the bar; a second click, a click
+  outside and Esc close it. The pointer alone does nothing.
 - Its session block matches the focused terminal, and changes with focus.
 - ⚙ swaps it to settings; unticking Codex removes it from the bar and it
-  stays removed after restarting Herdr. The same for its Panel box and the
-  panel, and for a fold.
-- A click on a header folds and unfolds it, and the panel stays open.
-- With only Claude and Codex installed and nothing clicked, the bar and the
-  panel look as before.
+  stays removed after restarting Herdr. The same for its Window box and the
+  window, and for a fold.
+- A click on a header folds and unfolds it, and the window stays open.
+- In light and dark, and with nothing in `shared("patchbay.ui")`, the window is
+  readable and follows the theme.
+- The window open, nothing is fetched twice.
