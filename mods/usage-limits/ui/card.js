@@ -1,92 +1,111 @@
-import { div, svg } from "gpui-kit";
-import { h_flex, v_flex } from "gpui-base";
-import { DIMMED, LEFT_COLUMN_W, NO_READING, PERCENT_COLUMN_W, activeAccountDot, levelColor, limitNumberColor, modIcon, numberCell, providerIcon, timeCell, usageBar } from "./kit.js";
+import { div } from "gpui-kit";
+import { h_flex } from "gpui-base";
+import { DIMMED, GAP, SMALL, activeAccountDot, cell, glyph, groupHead, listBlock, nameText, numberColor, providerIcon, row, smallText, timeCell, usageBar } from "./kit.js";
 
-const PANEL_BAR_W = 110;
+const LIMIT_BAR_W = 110;
 const FOLDED_BAR_W = 44;
+const PERCENT_W = 38;
+const LEFT_W = 60;
+const NUMBER = 12;
+const CHIP_H = 16;
+const MESSAGE_PADDING = 5;
 const THIS_SESSION = "this session";
 
-const thisSession = (folded, t) => h_flex().gap(4).items_center().flex_none().text_size(10.5).text_color(t.accent)
-  .child(activeAccountDot(t)).when(!folded, (e) => e.child(THIS_SESSION));
+const faded = (el, dim) => el.when(dim, (e) => e.opacity(DIMMED));
 
-const leftCell = (r, t) => div().w(LEFT_COLUMN_W).flex_none().flex().justify_end().text_size(11)
-  .child(timeCell(r.leftIcon, r.left, r.leftLevel ? levelColor(r.leftLevel, t) : t.dim));
+export const numberText = (text, level, look) => div().flex_none().whitespace_nowrap().font_family(look.font.mono).font_weight(600).text_size(NUMBER)
+  .text_color(numberColor(level, text, look.color, look.color.fg)).child(text);
 
-function cardRow(r, providerId, t) {
-  return v_flex().gap(3)
-    .child(h_flex().id(`ul-row-${providerId}-${r.id}`).gap(8).items_center()
-      .when(r.hint != null, (e) => e.tooltip(r.hint))
-      .child(div().flex_1().min_w(0).truncate().text_color(t.muted).child(r.long))
-      .child(usageBar(PANEL_BAR_W, r.fill, r.tick, levelColor(r.level, t), t))
-      .child(numberCell(PERCENT_COLUMN_W, r.percent).text_color(limitNumberColor(r.level, r.percent, t)))
-      .child(leftCell(r, t)))
-    .when(r.detail !== "", (e) => e.child(div().text_size(11).text_color(t.dim).truncate().child(r.detail)));
+const percentCell = (r, look) => div().w(PERCENT_W).flex_none().flex().justify_end().child(numberText(r.percent, r.level, look));
+
+const leftCell = (r, look) => div().w(LEFT_W).flex_none().flex().justify_end().text_size(SMALL)
+  .child(timeCell({ icon: r.leftIcon, text: r.left, level: r.leftLevel }, look.color, look.color.quiet));
+
+const beforeNumbers = (r, look) => (r.detail === ""
+  ? usageBar(LIMIT_BAR_W, r, look.color)
+  : smallText(r.detail, look.color.quiet).flex_none().whitespace_nowrap());
+
+function limitRow(r, g, look) {
+  return faded(row(`ul-row-${g.providerId}-${r.id}`, look), g.dim)
+    .when(r.hint != null, (e) => e.tooltip(r.hint))
+    .child(cell(look))
+    .child(nameText(r.long, look.color.fg2))
+    .child(beforeNumbers(r, look))
+    .child(percentCell(r, look))
+    .when(r.detail === "", (e) => e.child(leftCell(r, look)));
 }
 
-function groupBody(g, t) {
-  const body = [];
-  if (g.age != null) body.push(div().text_size(11).text_color(t.dim).child(g.age));
-  body.push(v_flex().gap(6).opacity(g.dim ? DIMMED : 1).children(g.rows.map((r) => cardRow(r, g.providerId, t))));
-  return body;
+const messageRow = (g, name, text, color, look) => row(`ul-${name}-${g.providerId}`, look).py(MESSAGE_PADDING)
+  .child(cell(look)).child(div().flex_1().min_w(0).text_color(color).child(text));
+
+const tokensRow = (g, look) => faded(row(`ul-tokens-${g.providerId}`, look), g.dim)
+  .child(cell(look))
+  .child(nameText("Tokens", look.color.fg2))
+  .child(smallText(`${g.today} today · ${g.week} in 7 days`, look.color.quiet));
+
+function readingRows(g, look) {
+  if (g.kind === "spend") return g.today == null ? [] : [tokensRow(g, look)];
+  return g.rows.map((r) => limitRow(r, g, look));
 }
 
-export function failure(text, t) {
-  return div().flex_1().min_w(0).truncate().text_size(11).text_color(levelColor("hot", t)).child(`! ${text}`);
+function blockRows(g, look) {
+  const c = look.color;
+  const readings = readingRows(g, look);
+  if (g.failed) {
+    const age = g.age == null ? [] : [messageRow(g, "age", g.age, c.quiet, look).text_size(SMALL)];
+    return [messageRow(g, "error", g.status, c.hot, look), ...age, ...readings];
+  }
+  return readings.length ? readings : [messageRow(g, "status", g.status, c.fg2, look)];
 }
 
-export function rightLabel(text, t) {
-  return div().flex_1().min_w(0).flex().justify_end()
-    .child(div().min_w(0).truncate().text_size(11).text_color(t.dim).child(text));
+const planChip = (plan, c) => div().flex_none().h(CHIP_H).px(6).flex().items_center().rounded(4).bg(c.raise).text_size(SMALL).font_weight(500).text_color(c.fg2).child(plan);
+
+const thisSession = (folded, c) => h_flex().gap(4).items_center().flex_none()
+  .child(activeAccountDot(c)).when(!folded, (e) => e.child(smallText(THIS_SESSION, c.acc)));
+
+function groupName(g, look) {
+  const c = look.color;
+  return groupHead(`ul-head-${g.providerId}`, look)
+    .child(cell(look, providerIcon(g.providerId, g.icon, c.fg)))
+    .child(div().flex_none().font_weight(600).child(g.name))
+    .when(g.plan != null, (e) => e.child(planChip(g.plan, c)))
+    .when(g.active === true, (e) => e.child(thisSession(g.folded, c)));
 }
 
-function header(g, arrows, panel) {
-  const { t, act } = panel;
-  const id = g.providerId;
-  const arrow = g.folded ? "chevron-right" : "chevron-down";
-  return h_flex().id(`ul-head-${id}`).gap(6).items_center().cursor_pointer()
-    .on_hover((on, cx) => act.hoverHeader(id, on, cx))
-    .on_click((_e, cx) => act.fold(id, cx))
-    .child(providerIcon(id, g.icon, t.foreground))
-    .child(div().flex_none().font_semibold().child(g.name))
-    .when(g.plan != null, (e) => e.child(div().flex_none().px(5).rounded(4).bg(t.raised).text_size(10).text_color(t.accent).child(g.plan)))
-    .when(g.active === true, (e) => e.child(thisSession(g.folded, t)))
-    .when(g.folded || arrows || panel.hovered === id, (e) => e.child(svg(modIcon(arrow)).size(12).text_color(t.dim)));
+const rightText = (text, color) => div().flex_1().min_w(0).flex().justify_end()
+  .child(div().min_w(0).truncate().text_size(SMALL).text_color(color).child(text));
+
+function foldedNumbers(g, look) {
+  const s = g.summary;
+  return faded(h_flex().gap(GAP).items_center().flex_none(), g.dim)
+    .when(!g.failed, (e) => e.child(usageBar(FOLDED_BAR_W, s, look.color)))
+    .child(percentCell(s, look))
+    .child(leftCell(s, look));
 }
 
-function foldedNumbers(g, s, t) {
-  const opacity = g.dim ? DIMMED : 1;
-  return h_flex().gap(8).items_center().flex_none()
-    .when(!g.failed, (e) => e.child(div().opacity(opacity).child(usageBar(FOLDED_BAR_W, s.fill, s.tick, levelColor(s.level, t), t))))
-    .child(numberCell(PERCENT_COLUMN_W, s.percent).opacity(opacity).text_color(limitNumberColor(s.level, s.percent, t)))
-    .child(leftCell(s, t).opacity(opacity));
+function foldedHead(head, g, look) {
+  const c = look.color;
+  const label = g.failed || !g.summary ? g.status : g.foldedLabel ?? g.summary.long;
+  return head.child(rightText(label, g.failed ? c.hot : c.fg3)).when(g.summary != null, (e) => e.child(foldedNumbers(g, look)));
 }
 
-function groupWithoutSummary(g, head, panel) {
-  const { t } = panel;
-  if (g.folded && g.failed) return v_flex().gap(8).child(head.child(failure(g.status, t)));
-  head.child(div().flex_1())
-    .when(g.failed || g.active !== true, (e) => e.child(div().min_w(0).truncate().text_size(11).text_color(g.failed ? levelColor("hot", t) : t.dim).child(g.status)));
-  if (g.folded) return v_flex().gap(8).child(head);
-  return v_flex().gap(8).child(head).children(groupBody(g, t));
+const isStale = (g) => g.dim && !g.failed;
+
+const openHead = (head, g, look) => head.when(isStale(g), (e) => e.child(rightText(g.status, look.color.fg3)));
+
+function foldable(head, g, win) {
+  const { look, act, hovered } = win;
+  return head.cursor_pointer()
+    .on_hover((on, cx) => act.hoverHeader(g.providerId, on, cx))
+    .on_click((_e, cx) => act.fold(g.providerId, cx))
+    .when(g.folded || hovered === g.providerId, (e) => e.child(glyph(g.folded ? "chevron-right" : "chevron-down", look.color.fg3, look)));
 }
 
-export function limitsGroup(g, arrows, panel) {
-  const head = header(g, arrows, panel);
-  const s = g.folded ? g.summary : null;
-  if (!s) return groupWithoutSummary(g, head, panel);
-  const { t } = panel;
-  return v_flex().gap(8).child(head
-    .child(g.failed ? failure(g.status, t) : rightLabel(g.foldedLabel ?? s.long, t))
-    .child(foldedNumbers(g, s, t)));
+export function agentGroup(g, win) {
+  const { look } = win;
+  const name = groupName(g, look);
+  const head = g.kind === "spend" ? name : foldable(name, g, win);
+  if (g.folded) return [foldedHead(head, g, look)];
+  return [openHead(head, g, look), listBlock(blockRows(g, look), look)];
 }
 
-export function spendLine(g, t) {
-  const opacity = g.failed ? DIMMED : 1;
-  return h_flex().gap(6).items_center().opacity(g.dim && !g.failed ? DIMMED : 1)
-    .child(providerIcon(g.providerId, g.icon, t.foreground))
-    .child(div().flex_none().font_semibold().child(g.name))
-    .child(g.failed ? failure(g.status, t) : rightLabel("Tokens today / 7d", t))
-    .child(h_flex().gap(8).items_center().flex_none()
-      .child(numberCell(PERCENT_COLUMN_W, g.today ?? NO_READING).opacity(opacity).text_color(g.today == null ? t.dim : t.foreground))
-      .child(numberCell(LEFT_COLUMN_W, g.week ?? NO_READING).opacity(opacity).text_color(g.week == null ? t.dim : t.muted)));
-}

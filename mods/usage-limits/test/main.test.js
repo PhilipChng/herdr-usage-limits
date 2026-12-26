@@ -56,6 +56,8 @@ const plain = (x) => {
   return { kind: x.kind, args: x.args.map(plain), style, children };
 };
 
+const BAR_BOUNDS = { x: 700, y: 772, width: 288, height: 28 };
+
 function session({ helpers, terminal = null, shared = {}, props = null }) {
   resetHost();
   Object.assign(host.shared, shared);
@@ -65,21 +67,54 @@ function session({ helpers, terminal = null, shared = {}, props = null }) {
   const cx = fakeCx();
   const view = new UsageLimits();
   const frames = [];
+  let opened = null;
+  const inWindow = (run) => {
+    host.props = opened.props;
+    try { return run(); } finally { host.props = props; }
+  };
+  const drawWindow = () => {
+    host.ids = opened.ids;
+    host.ids.clear();
+    return inWindow(() => plain(nodeOf(opened.view.render(cx))));
+  };
+  const barIds = host.ids;
+  const drawBar = () => {
+    host.ids = barIds;
+    host.ids.clear();
+    return plain(nodeOf(view.render(cx)));
+  };
   const frame = async (label) => {
     await settle(cx);
-    host.ids.clear();
-    const tree = plain(nodeOf(view.render(cx)));
+    const tree = drawBar();
     await settle(cx);
-    frames.push({ label, tree, sets: host.sets.splice(0), execs: host.execs.splice(0) });
+    const drawn = opened ? { window: drawWindow() } : {};
+    frames.push({ label, tree, ...drawn, sets: host.sets.splice(0), execs: host.execs.splice(0) });
   };
   const fire = async (id, event, arg) => {
-    const handler = host.ids.get(id)?.handlers[event];
+    const own = opened?.ids.get(id);
+    const handler = (own ?? barIds.get(id))?.handlers[event];
     assert.ok(handler, `${id} has no ${event}`);
-    handler(arg, cx);
+    if (own) inWindow(() => handler(arg, cx));
+    else handler(arg, cx);
     await settle(cx);
   };
   const press = (id) => fire(id, "on_click", {});
-  return { cx, view, frames, frame, fire, press, start: () => view.init({}, cx) };
+  const openWindow = async () => {
+    const before = host.overlays.length;
+    await fire("ul-content", "on_mouse_down", { bounds: BAR_BOUNDS });
+    await press("ul-content");
+    if (host.overlays.length === before) return false;
+    opened = { props: { ...host.overlays.at(-1).props, overlay: `o${host.overlays.length}` }, ids: new Map(), view: new UsageLimits() };
+    inWindow(() => opened.view.init({}, cx));
+    drawWindow();
+    return true;
+  };
+  const closeWindow = async () => {
+    const closing = opened;
+    await inWindow(() => closing.view.close());
+    opened = null;
+  };
+  return { cx, view, frames, frame, fire, press, openWindow, closeWindow, start: () => view.init({}, cx) };
 }
 
 async function throughWidthsToSettings(s, widths) {
@@ -87,8 +122,8 @@ async function throughWidthsToSettings(s, widths) {
     await s.fire("root", "on_size_change", { width, height: 24 });
     await s.frame(`width ${width}`);
   }
-  await s.fire("ul-content", "on_hover", true);
-  await s.frame("hovered");
+  await s.openWindow();
+  await s.frame("window open");
   await s.press("ul-settings");
   await s.frame("settings");
 }
@@ -100,9 +135,9 @@ const SCENARIOS = {
     await s.frame("first render");
     await s.frame("session read");
     await throughWidthsToSettings(s, [2000, 420, 260, 120]);
-    for (const id of ["p-codex-bar", "w-claude-weekly_all-bar", "s-context", "s-calls", "s-compactions"]) {
+    for (const id of ["p-codex-bar", "p-claude", "w-claude-weekly_all-bar", "p-session", "s-context-bar", "s-calls-bar", "s-compactions-bar"]) {
       await s.press(id);
-      await s.frame(`toggled ${id}`);
+      await s.frame(`pressed ${id}`);
     }
     await s.fire("root", "on_size_change", { width: 420, height: 24 });
     await s.frame("narrow: no context bar, ctx label kept");
@@ -111,19 +146,21 @@ const SCENARIOS = {
     await s.fire("root", "on_size_change", { width: 120, height: 24 });
     for (const id of ["opt-reset-time", "opt-bars", "p-opencode-bar", "p-pi-panel"]) {
       await s.press(id);
-      await s.frame(`toggled ${id}`);
+      await s.frame(`pressed ${id}`);
     }
     await s.press("p-claude-panel");
     await s.press("p-claude-panel");
     await s.frame("panel box clicked twice before a redraw");
-    await s.press("panel-session");
+    await s.press("p-session-panel");
     await s.frame("session out of the panel");
-    await s.press("panel-session");
+    await s.press("p-session-panel");
+    await s.press("p-claude");
+    await s.frame("claude's limits unfolded in the settings");
     await s.press("w-claude-weekly_all-panel");
     await s.press("ul-back");
-    await s.frame("weekly out of the panel, still on the bar");
+    await s.frame("weekly out of the window, still on the bar");
     await s.press("ul-settings");
-    await s.frame("settings: weekly's panel box unticked");
+    await s.frame("settings: weekly's window box unticked");
     await s.press("w-claude-weekly_all-panel");
     await s.press("ul-back");
     await s.frame("back to limits");
@@ -131,8 +168,8 @@ const SCENARIOS = {
     await s.frame("claude folded here");
     await s.fire("ul-head-codex", "on_hover", true);
     await s.frame("codex header hovered");
-    await s.fire("ul-panel-body", "on_hover", false);
-    await s.frame("pointer left the panel");
+    await s.fire("ul-head-codex", "on_hover", false);
+    await s.frame("pointer left the header");
     await s.press("ul-refresh");
     await s.frame("refresh asked");
     s.cx.timers[0][1](s.cx);
@@ -153,6 +190,8 @@ const SCENARIOS = {
     s.start();
     await s.frame("first render");
     await s.frame("again");
+    await s.openWindow();
+    await s.frame("window open");
     await s.press("ul-head-claude");
     await s.frame("failing claude folded");
     await s.press("ul-settings");
@@ -167,6 +206,8 @@ const SCENARIOS = {
     s.start();
     await s.frame("first render");
     await s.frame("choices read");
+    await s.openWindow();
+    await s.frame("window open");
     await s.press("ul-pick-session");
     await s.frame("picker open");
     await s.press(`ul-session-${CHOICE}`);
@@ -182,6 +223,8 @@ const SCENARIOS = {
     s.start();
     await s.frame("first render");
     await s.frame("again");
+    await s.openWindow();
+    await s.frame("nothing to show: the window opens on settings");
     await s.press("opt-bars");
     await s.frame("a box ticked");
     return s.frames;
@@ -193,7 +236,8 @@ const SCENARIOS = {
     const s = session({ helpers: { ...ALL_OK, "claude-usage.sh": () => ok(JSON.stringify(reply)) }, props: { folded: ["claude"] } });
     s.start();
     await s.frame("first render");
-    await s.frame("claude folded, weekly runs out before its reset: the estimate under the folded line");
+    await s.openWindow();
+    await s.frame("claude folded, weekly runs out before its reset: its run-out time on the folded line");
     return s.frames;
   },
 
@@ -207,6 +251,7 @@ const SCENARIOS = {
     s.start();
     await s.frame("first render");
     await s.frame("again");
+    await s.openWindow();
     await s.press("ul-settings");
     await s.frame("settings");
     await s.press("p-pi-bar");
@@ -227,7 +272,7 @@ const SCENARIOS = {
     await s.frame("first render");
     await s.frame("session read: the work account runs it");
     await throughWidthsToSettings(s, [2000, 420, 120]);
-    await s.press("panel-session");
+    await s.press("p-session-panel");
     await s.press("ul-back");
     s.cx.timers[0][1](s.cx);
     await s.frame("session out of the panel, none of it on the bar: the account still marked");
@@ -236,7 +281,7 @@ const SCENARIOS = {
     await s.press("opt-mark-account");
     await s.press("ul-back");
     s.cx.timers[0][1](s.cx);
-    await s.frame("account mark switched off: no dot on the bar or in the panel");
+    await s.frame("account mark switched off: no dot on the bar or in the window");
     return s.frames;
   },
 
@@ -249,6 +294,7 @@ const SCENARIOS = {
     });
     s.start();
     await s.frame("first render");
+    await s.openWindow();
     await s.frame("session read: Antigravity and its model, plain tokens");
     return s.frames;
   },
@@ -261,6 +307,8 @@ const SCENARIOS = {
     s.start();
     await s.frame("first render: Gemini's windows on the bar, the others' only in the panel");
     await throughWidthsToSettings(s, [2000]);
+    await s.press("p-agy");
+    await s.frame("Antigravity's limits unfolded in the settings");
     await s.press("w-agy-3p-5h-bar");
     await s.frame("others' 5-hour ticked onto the bar");
     await s.press("w-agy-3p-5h-bar");
@@ -285,6 +333,65 @@ test("main.js draws and reacts as recorded in fixtures/main-snapshot.json", asyn
     for (const [i, frame] of before[name].entries()) assert.deepEqual(now[name][i], frame, `${name} / ${frame.label}`);
   }
   assert.deepEqual(Object.keys(now), Object.keys(before));
+});
+
+const hasHoverOrTip = (node) => node?.style?.some(([name]) => ["on_hover", "hover", "tooltip", "on_mouse_move"].includes(name)) || (node?.children ?? []).some(hasHoverOrTip);
+
+test("the pointer over the bar does nothing: no hover handler, highlight or tooltip anywhere on it", async () => {
+  const s = session({ helpers: ALL_OK, props: { sessionOnBar: ["context"] } });
+  s.start();
+  await s.frame("start");
+  await s.frame("read");
+  assert.equal(hasHoverOrTip(s.frames[1].tree), false);
+});
+
+test("a click opens the window over the bar; the click that closes it doesn't open it again, the next one does", async () => {
+  let at = CLOCK_MS;
+  Date.now = () => at;
+  try {
+    const s = session({ helpers: ALL_OK, props: { border: false } });
+    s.start();
+    await s.frame("start");
+    assert.equal(await s.openWindow(), true);
+    const [spec] = host.overlays;
+    assert.deepEqual([spec.mod, spec.kind, spec.frame, spec.props.border], ["usage-limits", "popup", "none", false]);
+    assert.equal(spec.at.y + spec.height, BAR_BOUNDS.y);
+    at += 5000;
+    await s.closeWindow();
+    at += 60;
+    assert.equal(await s.openWindow(), false, "the press that closed it");
+    at += 1000;
+    assert.equal(await s.openWindow(), true);
+    await s.press("ul-outside-beyond");
+    assert.deepEqual(host.closed, ["o2"], "the empty room above the card counts as outside");
+  } finally {
+    Date.now = () => CLOCK_MS;
+  }
+});
+
+test("a click while the window is still open closes it and never stacks a second one", async () => {
+  const s = session({ helpers: ALL_OK });
+  s.start();
+  await s.frame("start");
+  assert.equal(await s.openWindow(), true);
+  assert.equal(await s.openWindow(), false);
+  assert.deepEqual(host.closed, ["o1"]);
+});
+
+test("the window asks no agent and reads no session: it shows what the bar found, and Refresh reaches the bar", async () => {
+  const s = session({ helpers: { ...ALL_OK, "session.sh": () => ok(claudeSession) }, terminal: { status: { app: "claude-code" }, foreground: { pid: 41 }, cwd: "/work/demo" } });
+  s.start();
+  await s.frame("start");
+  await s.frame("read");
+  await s.openWindow();
+  await s.frame("open");
+  assert.deepEqual(s.frames.at(-1).execs, []);
+  assert.match(JSON.stringify(s.frames.at(-1).window), /12 calls/);
+  await s.press("ul-refresh");
+  await s.frame("refresh");
+  await s.frame("refreshed");
+  const helpers = s.frames.slice(-2).flatMap((f) => f.execs).map(([, args]) => args[0].split("/").pop());
+  assert.equal(helpers.filter((h) => h === "claude-usage.sh").length, 1, "asked once, by the bar");
 });
 
 test("props.border false drops the line above the bar, for a layout whose status row is drawn without lines; by default the line stays", async () => {

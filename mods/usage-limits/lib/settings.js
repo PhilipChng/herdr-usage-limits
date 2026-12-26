@@ -3,6 +3,7 @@ import { hasLimits, limitsSettled } from "./view.js";
 import { PROVIDERS } from "../providers/index.js";
 
 export const NOT_INSTALLED = "not installed";
+export const SESSION_NUMBERS = [{ id: "context", name: "Context" }, { id: "calls", name: "Calls" }, { id: "compactions", name: "Compactions" }];
 const IDLE = "no use in 7 days";
 
 export const spendBarOn = (prefs, states, providerId, providers = PROVIDERS) => spendOnBar(prefs, providerId, limitsSettled(states, prefs, providers) && !hasLimits(states, providers));

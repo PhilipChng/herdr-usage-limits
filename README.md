@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" width="100%" alt="Always on the bar, everything on hover: the status bar with Claude Code, Codex and Antigravity limits, and above it the hover panel with the session, Claude's limits in full, and Codex, Antigravity and OpenCode Go folded to one line each">
+  <img src="assets/hero.png" width="100%" alt="Always on the bar, everything on click: the status bar with Claude Code, Codex and Antigravity limits, and above it the Limits window with the session, Claude's limits in full, and Codex, Antigravity and OpenCode Go folded to one line each">
 </p>
 
 <h1 align="center">Usage limits for Herdr</h1>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#read-the-bar">Read it</a> · <a href="#hover-for-everything">Hover</a> · <a href="#choose-what-the-bar-shows">Settings</a> · <a href="#what-it-runs">What it runs</a> · <a href="RECIPE.md">Recipe</a>
+  <a href="#install">Install</a> · <a href="#read-the-bar">Read it</a> · <a href="#click-for-everything">Click</a> · <a href="#choose-what-the-bar-shows">Settings</a> · <a href="#what-it-runs">What it runs</a> · <a href="RECIPE.md">Recipe</a>
 </p>
 
 <br>
@@ -24,7 +24,7 @@
 See how much Claude Code and Codex you have left, right in Herdr's status bar:
 
 - **Your limits:** 5-hour, weekly and per-model, each with a bar and a percent.
-- **Everything on hover:** rest the pointer on the limits for the full picture.
+- **Everything on click:** click the limits for the full picture.
 - **Your current session:** how full the context is, how many messages you've sent, how many times it was compacted.
 - **OpenCode and Pi:** the tokens they used today and over the last 7 days. They have no limits to show.
 - **OpenCode Go:** your 5-hour, weekly and monthly allowance, with a bar and a percent each.
@@ -43,7 +43,7 @@ and, when there is none, OpenCode's own sign-in.
 ## Read the bar
 
 <p align="center">
-  <img src="assets/states.gif" width="100%" alt="The status bar moving from green, through amber, to red as the limits fill up">
+  <img src="assets/states.gif" width="100%" alt="The status bar as the limits fill up: gray at first, then amber, then red">
 </p>
 
 - **The bar** is how much of the limit you've used.
@@ -51,7 +51,7 @@ and, when there is none, OpenCode's own sign-in.
 
 <div align="center">
 
-| 🟢 Under 70% | 🟡 70–89% | 🔴 90% and up |
+| ⚪ Under 70% | 🟡 70–89% | 🔴 90% and up |
 |:---:|:---:|:---:|
 | `41%` | `74% · 2d 10h` | `92% · 38m` |
 
@@ -59,26 +59,30 @@ and, when there is none, OpenCode's own sign-in.
 
 From amber on, you also see the time left until the limit resets.
 
-## Hover for everything
+The colors, sizes and font are your Herdr theme's, light or dark. With
+the Patchbay mods installed they are Patchbay's; you don't need those.
+
+## Click for everything
 
 <p align="center">
-  <img src="assets/card.png" width="440" alt="The hover panel: an OpenCode session with its model, context, calls and compactions, then Claude, Codex and Antigravity with their plan, last update and one line per limit with a bar, percent and time to reset, OpenCode with its tokens today and over 7 days, OpenCode Go with its 5-hour, weekly and monthly limits, and Pi, with refresh and settings buttons">
+  <img src="assets/card.png" width="440" alt="The Limits window: its head with the time of the last update, refresh and settings buttons, an OpenCode session with its model, calls, compactions and context, then Claude and Codex with their plan and one row per limit with a bar, percent and time to reset, and OpenCode and Pi with their tokens today and over 7 days">
 </p>
 
-Rest the pointer on the limits. The panel shows every limit and when it resets. Rest it on a
+Click the limits. A window opens above the bar with every limit and when it resets. Click the
+limits again, click outside or press Esc to close it. In the window, rest the pointer on a
 limit to see what its tick means in numbers. ↻ refreshes, ⚙ opens the settings.
 
 Click a provider's name to fold it to one line: its tightest limit, with the bar, percent
 and time to reset. Click again to open it. Everything starts open, and a fold is
 remembered. An arrow beside the name shows while the pointer is on it, and always on a
-folded line or when the panel holds three providers or more.
+folded line. A long list scrolls under the window's head.
 
 <p align="center">
-  <img src="assets/fold.png" width="440" alt="The same panel with Claude, Codex, Antigravity and OpenCode Go folded: each on one line with its tightest limit, then OpenCode and Pi">
+  <img src="assets/fold.png" width="440" alt="The same window with Claude, Codex, Antigravity and OpenCode Go folded: each on one line with its tightest limit, and OpenCode and Pi with their tokens">
 </p>
 
-OpenCode and Pi get one line each: `Tokens today / 7d`, with both numbers. They don't
-fold. One you haven't used in 7 days isn't shown.
+OpenCode and Pi get one row each: `Tokens`, with today's and the last 7 days' numbers. They
+don't fold. One you haven't used in 7 days isn't shown.
 
 **OpenCode Go** is a separate block: its rolling 5-hour window, the weekly window that
 resets Monday 00:00 UTC, and the monthly allowance, each with the percent OpenCode
@@ -87,7 +91,7 @@ or the key's workspace doesn't subscribe to Go, the block is left out rather tha
 
 Codex's session block includes context, calls and compactions. Embedded Codex and older
 child app-servers are detected automatically. If Codex uses a shared daemon, choose the
-conversation open in your terminal from **Choose Codex session** in the hover panel.
+conversation open in your terminal from **Choose Codex session** in the window.
 Service subagents are excluded from detection; they do not make their parent's session
 ambiguous. The conversation list stays collapsed until you click the selection button.
 The choice expires when that terminal's Codex process restarts; **Change Codex session**
@@ -109,25 +113,25 @@ For OpenCode, Pi and Antigravity the second line also names the agent and the mo
 ## Choose what the bar shows
 
 <p align="center">
-  <img src="assets/settings.png" width="440" alt="The settings side of the panel: a back arrow, Bar and Panel column headings, for each provider a Bar checkbox on the left and a Panel checkbox on the right, a Bar checkbox per limit, Antigravity's two others limits off the bar, OpenCode and Pi off the bar and in the panel, Always show time to reset, Show bars, and This session with its Panel checkbox and Bar checkboxes for context, calls and compactions">
+  <img src="assets/settings.png" width="440" alt="The settings in the same window: a back arrow, a row per provider and one for This session, each with a Bar and a Window checkbox, Antigravity opened to its four limits with a Bar checkbox each and its two others limits off the bar, then Always show time to reset, Show bars and Read agents on other machines">
 </p>
 
-Click ⚙ in the panel. Each provider has two boxes: the left one, under **Bar**, is about
-the bar; the right one, under **Panel**, is about the panel. They are separate, and by
-default the panel still shows everything. Each limit has both boxes too, so a limit can
-leave the panel and stay on the bar, or the other way round. "This session" has a Panel box too. A provider
-on neither the bar nor the panel isn't asked, and the session isn't read while its block
-is out of the panel and none of its numbers is on the bar. Every choice, and every fold, is
+Click ⚙ in the window. Each provider is a row with two boxes: **Bar** is about the bar,
+**Window** is about the window. They are separate, and by default the window shows
+everything. Click a provider's row to open its limits: each has both boxes too, so a limit
+can leave the window and stay on the bar, or the other way round. "This session" is a row too, and opens to context, calls and compactions. A provider
+on neither the bar nor the window isn't asked, and the session isn't read while its block
+is out of the window and none of its numbers is on the bar. Every choice, and every fold, is
 remembered across restarts.
 
 - **Claude, Codex and their limits** are on by default. Untick what you don't watch.
 - **OpenCode Go** is on by default when a key is found: rolling 5-hour, weekly and monthly, each from OpenCode's own usage endpoint.
-- **Antigravity** is on by default when `agy` is installed: Gemini's 5-hour and weekly. Its `others` limits are in the panel and off the bar until you tick them.
+- **Antigravity** is on by default when `agy` is installed: Gemini's 5-hour and weekly. Its `others` limits are in the window and off the bar until you tick them.
 - **OpenCode and Pi** put today's tokens on the bar: `today 240k`. They're off the bar by default, unless no provider with limits has any numbers; then they're on.
-- **One time per limit.** Amber and red limits show one time after their percent: ↻ grey is when it resets, ⌛ amber is when it runs out at your pace so far (red under an hour), if that comes first. A limit that runs out shows its ⌛ time even while it's green.
-- **Always show time to reset** adds the time to every limit, green ones too.
+- **One time per limit.** Amber and red limits show one time after their percent: ↻ grey is when it resets, ⌛ amber is when it runs out at your pace so far (red under an hour), if that comes first. A limit that runs out shows its ⌛ time even while it's calm.
+- **Always show time to reset** adds the time to every limit, calm ones too.
 - **Show percent left** shows what's left instead of what's used: `94%` left rather than `6%` used. The bar drains instead of filling, and the tick moves to the time still left, so a bar shorter than its tick is running out too fast. Colors still warn by what's used.
-- **Show run-out estimate** is on by default: in the panel, a limit that runs out before its reset at your pace so far shows its ⌛ run-out time instead of the reset. The pace is the window's own average since it opened, nights and idle hours included, so no history is kept. Nothing shows in the first 5% of a window, when a limit is untouched or used up, or while the reading is older than 15 minutes or the last fetch failed: then it's the reset.
+- **Show run-out estimate** is on by default: in the window, a limit that runs out before its reset at your pace so far shows its ⌛ run-out time instead of the reset. The pace is the limit's own average since its period began, nights and idle hours included, so no history is kept. Nothing shows in the first 5% of that period, when a limit is untouched or used up, or while the reading is older than 15 minutes or the last fetch failed: then it's the reset.
 - **Run-out warning on the bar** is on by default: a limit that runs out before its reset shows its ⌛ run-out time on the bar instead of the reset. Unticked, the bar always shows the reset. When the bar gets tight the time stays after the bars and labels have gone; at the briefest step a run-out time keeps only its largest unit (`⌛ 12h`).
 - **Show bars** keeps a bar beside each limit. Untick it for numbers only.
 - **Mark the account this session uses** shows only with two Claude accounts or more, on by default. Untick it to drop the dot and "this session" when your Claude Code statusline already says which account it runs on.
@@ -143,7 +147,7 @@ remembered across restarts.
 
 ## It doesn't guess
 
-- **A failing provider says so.** Offline or signed out, it shows a dim `!` and keeps its last good reading, dimmed, with its age.
+- **A failing provider says so.** Offline or signed out, it shows a dim `!` on the bar; in the window the reason is a row in its block, with its last good reading under it, dimmed, with its age.
 - **Old numbers look old.** Anything over 15 minutes old is dimmed.
 - **A passed reset shows `—`** until the next reading, never a made-up 0%.
 - **Codex's session log is only a fallback.** It's marked as a past reading, never as live.
@@ -191,14 +195,14 @@ If your status row is drawn without lines, `"props": { "border": false }` in the
 
 If you run Claude Code with more than one config folder (`CLAUDE_CONFIG_DIR`), list them
 in the block's props. Each one is its own provider: its own group on the bar, its own
-section in the panel with its plan, its own row in the settings.
+section in the window with its plan, its own row in the settings.
 
 <p align="center">
   <img src="assets/accounts-bar.png" width="100%" alt="The status bar with two Claude accounts: the second named work, with a dot before its icon because the focused session runs on it">
 </p>
 
 <p align="center">
-  <img src="assets/accounts-card.png" width="440" alt="The hover panel with two Claude accounts, Claude on Max and Claude Work on Pro, the second marked with a dot and this session, then Codex, OpenCode and Pi">
+  <img src="assets/accounts-card.png" width="440" alt="The Limits window with two Claude accounts, Claude on Max and Claude Work on Pro, the second marked with a dot and this session, then Codex and OpenCode">
 </p>
 
 ```json
@@ -214,7 +218,7 @@ section in the panel with its plan, its own row in the settings.
 - On the bar the first account looks as before. The others add a short name after
   the icon: `work`.
 - The account the focused terminal's Claude Code runs on gets a dot before its icon,
-  and a dot and "this session" in its panel header. Another agent, or none: no dot.
+  and a dot and "this session" in its header in the window. Another agent, or none: no dot.
   Untick **Mark the account this session uses** in the settings to drop the mark.
 - Each account's `claude` is asked on its own, every 5 minutes.
 - `~/.claude` is asked with `CLAUDE_CONFIG_DIR` unset, as Claude Code's default sign-in
@@ -228,12 +232,12 @@ section in the panel with its plan, its own row in the settings.
 </p>
 
 <p align="center">
-  <img src="assets/agy-card.png" width="440" alt="The hover panel with Antigravity: 5-hour and weekly for Gemini, and 5-hour and weekly for the other models">
+  <img src="assets/agy-card.png" width="440" alt="The Limits window with Antigravity: 5-hour and weekly for Gemini, and 5-hour and weekly for the other models">
 </p>
 
 Nothing to set up: install `agy` (1.1.11 or newer), sign in once, and its limits are there.
 
-- The bar shows Gemini's 5-hour and weekly limits. The panel adds `others`: the Claude
+- The bar shows Gemini's 5-hour and weekly limits. The window adds `others`: the Claude
   and GPT models you run inside Antigravity, on Antigravity's quota, not your own Claude
   subscription. They're off the bar by default; tick them in the settings to put them there.
 - Every 5 minutes the mod asks `agy -p "/usage"`, with no prompt sent: no tokens, no
@@ -243,11 +247,11 @@ Nothing to set up: install `agy` (1.1.11 or newer), sign in once, and its limits
   no new conversation, none changed. With no such conversation there's no badge. After an
   error or a sign-out the badge waits for a fresh ask instead of showing the old plan.
 - Before asking it checks that agy is signed in (`agy models`), because a signed-out agy
-  would open its sign-in page in your browser. Signed out, the panel says so instead.
+  would open its sign-in page in your browser. Signed out, the window says so instead.
 - Set up the status line hook of an earlier version? Remove `statusLine` from
   `~/.gemini/antigravity-cli/settings.json`; its script is gone.
 - Without agy installed (`agy` on your PATH or in `~/.local/bin`), Antigravity stays off
-  the bar and out of the panel, as Codex does.
+  the bar and out of the window, as Codex does.
 
 ## What it runs
 
@@ -275,7 +279,9 @@ Nothing to set up: install `agy` (1.1.11 or newer), sign in once, and its limits
   terminal process and its children, reads the identified rollout as JSON, and uses
   Codex's `state_*.sqlite` index read-only for writer-lock lookup and the session picker.
   The picker passes session IDs and titles to the mod; rollout message text stays in
-  the helper. `CODEX_HOME` and `CODEX_SQLITE_HOME` are respected.
+  the helper. The session block, titles in the picker included, is kept in Herdr's own
+  shared state on your machine, which is how the window gets it from the bar.
+  `CODEX_HOME` and `CODEX_SQLITE_HOME` are respected.
 - It reads no token or credential file other than the OpenCode Go key and OpenCode's sign-in above.
 - It reads the focused session's log (`~/.claude/projects/`, `~/.codex/sessions/`), which holds your conversation. `helpers/session.sh` passes on numbers only. `~/.codex/sessions/**/*.jsonl` is also the fallback for Codex's limits.
 - For OpenCode's session it reads OpenCode's database (`$XDG_DATA_HOME/opencode/opencode.db`, by default `~/.local/share/opencode/opencode.db`) with `sqlite3`, read-only. For Pi it reads Pi's session files (`~/.pi/agent/sessions/`): the focused session's, and those written in the last 8 days for the tokens. Both hold your conversation. `helpers/session.sh` and `helpers/pi-spend.sh` pass on only numbers (counts and times) and a model id. It never runs `pi`. For Antigravity it reads the focused conversation's `~/.gemini/antigravity-cli/brain/<id>/.system_generated/logs/transcript.jsonl`, which holds your conversation; only numbers and a model id leave `helpers/session.sh`.
@@ -324,7 +330,7 @@ row in `lib/session-agents.js`, keyed by its Herdr name.
 The approach for Claude's `get_usage` comes from
 [jmalicki/herdr-mod-ai-usage](https://github.com/jmalicki/herdr-mod-ai-usage) (MIT).
 Screenshots are the real mod in a demo window, with sample numbers.
-The panel's icons are from [Lucide](https://lucide.dev) (ISC).
+The window's icons are from [Lucide](https://lucide.dev) (ISC).
 
 ## License
 

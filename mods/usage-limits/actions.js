@@ -1,76 +1,71 @@
-import { setShared, shared } from "herdr";
-import { PANEL_CLOSE_DELAY_MS } from "./lib/mod.js";
+import { closeOverlay, openOverlay, props, setShared, settings, shared } from "herdr";
+import { MOD } from "./lib/mod.js";
 import { KEY_BINDINGS } from "./lib/session-binding.js";
-import { closedSinceLeft, hoveredAfter, panelOnEnter } from "./lib/view.js";
-import { spendBarOn } from "./lib/settings.js";
-import { toggleFolded, toggleMarkAccount, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleShowBars, toggleShowForecast, toggleRunOutOnBar, toggleOtherMachines, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "./lib/prefs.js";
+import { hoveredAfter } from "./lib/view.js";
+import { closedByThisPress, placeOf } from "./lib/place.js";
+import { SESSION_NUMBERS, spendBarOn } from "./lib/settings.js";
+import { toggleAllOnBar, toggleFolded, toggleMarkAccount, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleShowBars, toggleShowForecast, toggleRunOutOnBar, toggleOtherMachines, toggleShowLeft, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "./lib/prefs.js";
 
 export const KEY_STATE = "usage-limits.state";
 export const KEY_PREFS = "usage-limits.prefs";
 export const KEY_REFRESH = "usage-limits.refresh";
+export const KEY_SESSION = "usage-limits.session";
+export const KEY_CLOSED = "usage-limits.closed";
+export const WINDOW_VIEW = "window";
 const REFRESH_COOLDOWN_S = 30;
-const SESSION_REREAD_ON_HOVER_MS = 10 * 1000;
+const SESSION_REREAD_ON_OPEN_MS = 10 * 1000;
 
 export const nowS = () => Math.floor(Date.now() / 1000);
 export const states = () => shared(KEY_STATE) ?? {};
 export const refreshCooling = () => nowS() - Math.floor((shared(KEY_REFRESH) ?? 0) / 1000) < REFRESH_COOLDOWN_S;
 
-function sessionActions(view) {
-  const reread = (cx) => {
-    view.sessionRevision += 1;
-    view.readSession(cx);
-    cx.notify();
-  };
+export function barActions(view) {
   return {
-    togglePicker(cx) {
-      view.sessionChoosing = !view.sessionChoosing;
+    resize(size, cx) {
+      view.width = size.width;
       cx.notify();
     },
-    chooseSession(row, cx) {
-      const choices = view.sessionChoices;
-      if (!view.terminal || !choices?.choices.includes(row)) return;
-      setShared(KEY_BINDINGS, { ...(shared(KEY_BINDINGS) ?? {}), [view.terminal]: { pid: choices.pid, identity: choices.identity, id: row.id } });
-      view.sessionChoices = null;
-      view.sessionChoosing = false;
-      reread(cx);
+    press(event) {
+      view.pressed = { at: Date.now(), bounds: event.bounds };
     },
-    changeSession(cx) {
-      const { [view.terminal]: _dropped, ...bindings } = shared(KEY_BINDINGS) ?? {};
-      setShared(KEY_BINDINGS, bindings);
-      view.session = null;
-      view.sessionManual = false;
-      reread(cx);
+    open(cx) {
+      const { at, bounds } = view.pressed ?? {};
+      const closedAt = shared(KEY_CLOSED);
+      if (!bounds || closedByThisPress(closedAt, at)) return;
+      if (view.opened && (closedAt ?? 0) < view.opened.at) {
+        closeOverlay(view.opened.overlay);
+        view.opened = null;
+        return;
+      }
+      if (Date.now() - view.sessionReadAtMs >= SESSION_REREAD_ON_OPEN_MS) view.readSession(cx);
+      const place = placeOf(bounds, globalThis.window?.viewport_size?.() ?? null, Number(settings()?.zoom));
+      const openedAt = Date.now();
+      const overlay = openOverlay({
+        mod: MOD, kind: "popup", frame: "none", at: place.at, width: place.width, height: place.height,
+        props: { ...props(), view: WINDOW_VIEW, place: place.card },
+      });
+      view.opened = { at: openedAt, overlay };
     },
   };
 }
 
-function pointerActions(view) {
-  const hover = (on, cx) => {
-    if (!on) {
-      view.leftAtMs = Date.now();
-      return;
-    }
-    if (closedSinceLeft(view.leftAtMs, Date.now(), PANEL_CLOSE_DELAY_MS)) view.hovered = null;
-    view.panel = panelOnEnter(view.panel, view.leftAtMs, Date.now(), PANEL_CLOSE_DELAY_MS);
-    view.leftAtMs = null;
-    if (Date.now() - view.sessionReadAtMs >= SESSION_REREAD_ON_HOVER_MS) view.readSession(cx);
-    cx.notify();
-  };
+function sessionActions(view) {
+  const bind = (change) => setShared(KEY_BINDINGS, change(shared(KEY_BINDINGS) ?? {}));
+  const terminal = () => shared(KEY_SESSION)?.terminal;
   return {
-    hover,
-    hoverPanel(on, cx) {
-      if (!on && view.hovered != null) {
-        view.hovered = null;
-        cx.notify();
-      }
-      hover(on, cx);
-    },
-    hoverHeader(id, on, cx) {
-      view.hovered = hoveredAfter(view.hovered, id, on);
+    togglePicker(cx) {
+      view.choosing = !view.choosing;
       cx.notify();
     },
-    resize(size, cx) {
-      view.width = size.width;
+    chooseSession(row, cx) {
+      const choices = shared(KEY_SESSION)?.choices;
+      if (!terminal() || !choices?.choices.some((c) => c.id === row.id)) return;
+      view.choosing = false;
+      bind((all) => ({ ...all, [terminal()]: { pid: choices.pid, identity: choices.identity, id: row.id } }));
+      cx.notify();
+    },
+    changeSession(cx) {
+      bind(({ [terminal()]: _dropped, ...others }) => others);
       cx.notify();
     },
   };
@@ -78,8 +73,17 @@ function pointerActions(view) {
 
 function panelActions(view) {
   return {
+    close: () => closeOverlay(props().overlay),
+    hoverHeader(id, on, cx) {
+      view.hovered = hoveredAfter(view.hovered, id, on);
+      cx.notify();
+    },
     show(panel, cx) {
       view.panel = panel;
+      cx.notify();
+    },
+    expand(id, cx) {
+      view.expanded = view.expanded === id ? null : id;
       cx.notify();
     },
     refresh(cx) {
@@ -109,9 +113,10 @@ function prefsActions(view) {
     toggleOtherMachines: () => save(toggleOtherMachines),
     toggleMarkAccount: () => save(toggleMarkAccount),
     toggleOnBar: (row) => save((p) => toggleOnBar(p, row)),
+    toggleSessionOnBar: () => save((p) => toggleAllOnBar(p, SESSION_NUMBERS.map(({ id }) => id))),
   };
 }
 
-export function viewActions(view) {
-  return { ...sessionActions(view), ...pointerActions(view), ...panelActions(view), ...prefsActions(view) };
+export function windowActions(view) {
+  return { ...sessionActions(view), ...panelActions(view), ...prefsActions(view) };
 }
