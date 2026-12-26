@@ -56,6 +56,12 @@ export function toggleOnBar(prefs, row) {
   return { ...normalize(prefs), sessionOnBar: flip(prefs.sessionOnBar, row) };
 }
 
+export function toggleAllOnBar(prefs, rows) {
+  const shown = rows.filter((row) => isOnBar(prefs, row));
+  const others = prefs.sessionOnBar.filter((row) => !rows.includes(row));
+  return { ...normalize(prefs), sessionOnBar: shown.length ? others : [...others, ...rows] };
+}
+
 export const inPanel = (prefs, id) => !(prefs.panelHidden ?? []).includes(id);
 
 export function togglePanel(prefs, id) {

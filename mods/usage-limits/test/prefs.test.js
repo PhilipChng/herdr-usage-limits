@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { effectivePrefs, inPanel, isFolded, isOnBar, isShown, spendOnBar, toggleFolded, toggleOnBar, togglePanel, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
+import { effectivePrefs, inPanel, isFolded, isOnBar, isShown, spendOnBar, toggleAllOnBar, toggleFolded, toggleOnBar, togglePanel, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
 
 test("layout presets apply until saved prefs exist", () => {
   const props = { hidden: ["codex"], hiddenWindows: ["claude:session"] };
@@ -112,6 +112,14 @@ test("every existing toggle keeps the new keys", () => {
   for (const q of [toggleProvider(p, "codex"), toggleWindow(p, "claude", "session"), toggleShowResetTime(p), toggleShowBars(p), toggleOnBar(p, "calls")]) {
     assert.deepEqual([q.panelHidden, q.folded], [["pi"], ["claude"]]);
   }
+});
+
+test("toggleAllOnBar: any of the rows on the bar takes them all off, none puts them all on, others stay", () => {
+  const rows = ["context", "calls"];
+  const p = { ...effectivePrefs(null, undefined), sessionOnBar: ["other", "calls"] };
+  const off = toggleAllOnBar(p, rows);
+  assert.deepEqual(off.sessionOnBar, ["other"]);
+  assert.deepEqual(toggleAllOnBar(off, rows).sessionOnBar, ["other", "context", "calls"]);
 });
 
 const OFF_BAR = true;

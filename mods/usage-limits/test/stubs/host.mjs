@@ -2,7 +2,7 @@ const NODE = Symbol("node");
 const STYLE_CALLBACKS = new Set(["hover"]);
 const UNRECORDED = new Set(["when"]);
 
-const fresh = () => ({ shared: {}, props: null, focused: null, machines: [], exec: async () => ({ code: 1, stdout: "" }), execs: [], sets: [], ids: new Map() });
+const fresh = () => ({ shared: {}, props: null, focused: null, machines: [], exec: async () => ({ code: 1, stdout: "" }), execs: [], sets: [], ids: new Map(), overlays: [], closed: [], settings: {} });
 export const host = fresh();
 export const resetHost = () => Object.assign(host, fresh());
 
@@ -44,11 +44,16 @@ export const h_flex = () => element("h_flex");
 export const v_flex = () => element("v_flex");
 export const svg = (path) => element("svg", [path]);
 export const image = (path) => element("image", [path]);
-export const HoverCard = { new: (id) => element("HoverCard", [id]) };
 
 const THEME = new Proxy({}, { get: (_target, key) => (typeof key === "string" && !key.startsWith("ansi") ? `theme.${key}` : undefined) });
 export const theme = () => THEME;
+export const settings = () => host.settings;
 export const props = () => host.props;
+export const openOverlay = (spec) => {
+  host.overlays.push(spec);
+  return `o${host.overlays.length}`;
+};
+export const closeOverlay = (id) => { host.closed.push(id); };
 export const focused = () => host.focused;
 export const appHome = () => "/app";
 export const machines = () => host.machines;

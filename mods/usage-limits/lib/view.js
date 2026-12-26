@@ -113,7 +113,7 @@ function spendGroup(p, st, now) {
 
 const LOADING = { status: "loading…", failed: false, dim: false, age: null };
 
-const FOLDED_ROOM_W = 121;
+const FOLDED_ROOM_W = 184;
 const NAME_CHAR_W = 7.5;
 const PLAN_CHAR_W = 6;
 const PLAN_PAD_W = 16;
@@ -152,21 +152,20 @@ function panelGroup(p, st, now, prefs) {
   return isSpend(p) ? spendGroup(p, st, now) : limitsGroup(p, st, now, prefs);
 }
 
+function updatedLabel(states, now, shown) {
+  const fresh = shown.map((p) => states[p.id]?.report).filter((r) => r?.status === "ok" && !isStale(r, now));
+  return fresh.length ? `updated ${ago(Math.min(...fresh.map((r) => r.observedAt)), now)}` : "";
+}
+
 export function cardModel(states, now, providers = PROVIDERS, prefs = effectivePrefs(), active = null) {
   const groups = providers.map((p) => {
     const g = panelGroup(p, states[p.id], now, prefs);
     return g && { ...g, ...marked(p, active) };
   }).filter(Boolean);
-  return { groups, empty: groups.length === 0, arrows: groups.length >= 3 };
+  return { groups, empty: groups.length === 0, updated: updatedLabel(states, now, providers.filter((p) => groups.some((g) => g.providerId === p.id))) };
 }
 
 export const PANEL = { LIMITS: "limits", SETTINGS: "settings" };
-
-export const closedSinceLeft = (leftAt, nowMs, closeDelay) => leftAt != null && nowMs - leftAt > closeDelay;
-
-export function panelOnEnter(panel, leftAt, nowMs, closeDelay) {
-  return closedSinceLeft(leftAt, nowMs, closeDelay) ? PANEL.LIMITS : panel;
-}
 
 export function hoveredAfter(hovered, id, on) {
   if (on) return id;

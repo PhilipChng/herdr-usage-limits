@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { barModel, cardModel, chooseDensity, hasLimits, limitsSettled, panelOnEnter, segmentView, sessionNumbersWidth, tightest, wanted } from "../lib/view.js";
+import { barModel, cardModel, chooseDensity, hasLimits, limitsSettled, segmentView, sessionNumbersWidth, tightest, wanted } from "../lib/view.js";
 import { okReport, errorReport, unavailableReport, spendReport, makeWindow } from "../lib/report.js";
 import { effectivePrefs as livePrefs } from "../lib/prefs.js";
 import claude from "../providers/claude.js";
@@ -226,22 +226,6 @@ test("cardModel: a reading older than 15 min is dimmed", () => {
   assert.equal(g.status, "updated 15 min ago");
 });
 
-test("panelOnEnter: settings stay while the pointer only crosses the gap", () => {
-  assert.equal(panelOnEnter("settings", 1000, 1200, 300), "settings");
-});
-
-test("panelOnEnter: back to limits once the panel has closed", () => {
-  assert.equal(panelOnEnter("settings", 1000, 1301, 300), "limits");
-});
-
-test("panelOnEnter: settings stay if the pointer never left", () => {
-  assert.equal(panelOnEnter("settings", null, 5000, 300), "settings");
-});
-
-test("panelOnEnter: limits stay limits", () => {
-  assert.equal(panelOnEnter("limits", 1000, 9000, 300), "limits");
-});
-
 const OC = { id: "opencode", name: "OpenCode", icon: "i", kind: "spend" };
 const WITH_SPEND = [claude, codex, OC];
 const DEFAULTS = { hidden: [], hiddenWindows: [] };
@@ -251,8 +235,8 @@ const spend = (today, week, at = NOW) => ({ report: spendReport("y", at, today, 
 const NONE = { report: null, lastGood: null, installed: null };
 const GONE = { report: null, lastGood: null, installed: false };
 const strip = (m) => {
-  const { arrows, ...rest } = m;
-  assert.equal(typeof arrows, "boolean");
+  const { updated, ...rest } = m;
+  assert.equal(typeof updated, "string");
   return { ...rest, groups: rest.groups.map(({ kind, folded, summary, foldedLabel, ...g }) => (assert.equal(kind, "limits"), assert.equal(folded, false), g)) };
 };
 
@@ -299,7 +283,8 @@ test("card: a folded group names its tightest window in full when it fits beside
   assert.equal(folded("Claude", "max", fiveHour), "5-hour");
   assert.equal(folded("Codex", "plus", fiveHour), "5-hour");
   assert.equal(folded("OpenCode Go", null, { ...fiveHour, long: "Weekly" }), "Weekly");
-  assert.equal(folded("Antigravity", "pro", fiveHour), "5h");
+  assert.equal(folded("Antigravity", "pro", fiveHour), "5-hour");
+  assert.equal(folded("Claude Client Work", "enterprise", fiveHour), "5h");
 });
 
 test("card: a folded group carries its tightest row as summary and keeps its rows", () => {
@@ -338,12 +323,14 @@ test("card: spend group has today/week strings and no rows; zero week is absent;
   assert.equal(cardModel({ opencode: GONE }, NOW, [OC]).empty, true, "not installed");
 });
 
-test("card: arrows only from three groups", () => {
-  const two = { claude: lim([win("5h", 30, NOW + 3600)]), codex: lim([win("wk", 10, NOW + 3600)]) };
-  assert.equal(cardModel(two, NOW, WITH_SPEND).arrows, false);
-  assert.equal(cardModel({ ...two, opencode: spend(1, 2) }, NOW, WITH_SPEND).arrows, true);
-  assert.equal(cardModel({ ...two, opencode: spend(0, 0) }, NOW, WITH_SPEND).arrows, false, "an absent group does not count");
-  assert.equal(cardModel({ ...two, opencode: spend(1, 2) }, NOW, WITH_SPEND, { ...DEFAULTS, panelHidden: ["codex"] }).arrows, false);
+test("card: the head's time is the oldest fresh reading on show; stale, failing and hidden ones don't count", () => {
+  const at = (minutes) => lim([win("5h", 30, NOW + 3600)], NOW - minutes * 60);
+  const updated = (states, prefs = DEFAULTS) => cardModel(states, NOW, WITH_SPEND, prefs).updated;
+  assert.equal(updated({ claude: at(2), codex: at(4) }), "updated 4 min ago");
+  assert.equal(updated({ claude: at(2), codex: at(20) }), "updated 2 min ago", "a stale one says its own age");
+  assert.equal(updated({ claude: at(2), codex: at(4) }, { ...DEFAULTS, panelHidden: ["codex"] }), "updated 2 min ago");
+  assert.equal(updated({ claude: { ...at(2), report: errorReport("x", "offline", NOW) } }), "");
+  assert.equal(updated({}), "");
 });
 
 const spendOn = (s, prefs = DEFAULTS) => barModel(s, prefs, NOW, WITH_SPEND).groups.filter((g) => g.providerId === "opencode");
@@ -439,20 +426,11 @@ test("density: a spend group takes room", () => {
   assert.equal(chooseDensity(spendAlone, 200), 0);
 });
 
-test("card: a Claude + Codex panel shows no arrow, whichever providers are listed", () => {
-  for (const [name, mk] of Object.entries({ ...scenarios, ...extraScenarios })) {
-    for (const providers of [[claude, codex], WITH_SPEND, PROVIDERS]) {
-      assert.equal(cardModel(mk(), SNAP_NOW, providers).arrows, false, `${name}, ${providers.length} providers`);
-    }
-  }
-});
-
 test("card and bar: OpenCode and Pi not installed (the state after their first fetch) change nothing", () => {
   const before = JSON.parse(readFileSync(join(HERE, "fixtures", "view-before.json"), "utf8"));
   for (const [name, mk] of Object.entries(scenarios)) {
     const st = { ...mk(), opencode: GONE, pi: GONE };
     const card = cardModel(st, SNAP_NOW, PROVIDERS);
-    assert.equal(card.arrows, false, name);
     assert.deepEqual(strip(card), before[name].card, `${name} card`);
     assert.deepEqual(barModel(st, DEFAULTS, SNAP_NOW, PROVIDERS), before[name].bar, `${name} bar`);
     assert.deepEqual(barModel(st, livePrefs(undefined, undefined), SNAP_NOW, PROVIDERS), before[name].bar, `${name} bar, live default prefs`);
@@ -470,7 +448,6 @@ test("card, bar and density: a passed reset, tight windows and bar prefs give wh
           const at = `${name}, ${pname}, ${providers.length} providers${extra.pi ? ", spend not installed" : ""}`;
           const st = { ...mk(), ...extra };
           const card = cardModel(st, SNAP_NOW, providers, prefs);
-          assert.equal(card.arrows, false, at);
           assert.deepEqual(strip(card), want.card, `${at}: card`);
           const bar = barModel(st, prefs, SNAP_NOW, providers);
           assert.deepEqual(bar, want.bar, `${at}: bar`);
