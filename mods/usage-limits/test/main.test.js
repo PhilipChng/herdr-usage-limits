@@ -344,6 +344,15 @@ test("a click opens the window over the bar; the click that closes it doesn't op
   }
 });
 
+test("a click while the window is still open closes it and never stacks a second one", async () => {
+  const s = session({ helpers: ALL_OK });
+  s.start();
+  await s.frame("start");
+  assert.equal(await s.openWindow(), true);
+  assert.equal(await s.openWindow(), false);
+  assert.deepEqual(host.closed, ["o1"]);
+});
+
 test("the window asks no agent and reads no session: it shows what the bar found, and Refresh reaches the bar", async () => {
   const s = session({ helpers: { ...ALL_OK, "session.sh": () => ok(claudeSession) }, terminal: { status: { app: "claude-code" }, foreground: { pid: 41 }, cwd: "/work/demo" } });
   s.start();

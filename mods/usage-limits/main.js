@@ -68,7 +68,7 @@ export default class UsageLimits extends View {
       return;
     }
     Object.assign(this, {
-      act: barActions(this), width: 0, pressed: null, activeAccount: null,
+      act: barActions(this), width: 0, pressed: null, opened: null, activeAccount: null,
       terminal: null, session: null, sessionReadAtMs: 0, sessionBusy: false, sessionChoices: null,
       sessionManual: false, sessionRevision: 0, sessionBound: null,
       lastFetchAtS: {}, fetching: {}, forcedNext: {}, unwanted: {},

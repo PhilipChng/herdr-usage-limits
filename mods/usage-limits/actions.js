@@ -30,13 +30,21 @@ export function barActions(view) {
     },
     open(cx) {
       const { at, bounds } = view.pressed ?? {};
-      if (!bounds || closedByThisPress(shared(KEY_CLOSED), at)) return;
+      const closedAt = shared(KEY_CLOSED);
+      if (!bounds || closedByThisPress(closedAt, at)) return;
+      if (view.opened && (closedAt ?? 0) < view.opened.at) {
+        closeOverlay(view.opened.overlay);
+        view.opened = null;
+        return;
+      }
       if (Date.now() - view.sessionReadAtMs >= SESSION_REREAD_ON_OPEN_MS) view.readSession(cx);
       const place = placeOf(bounds, globalThis.window?.viewport_size?.() ?? null, Number(settings()?.zoom));
-      openOverlay({
+      const openedAt = Date.now();
+      const overlay = openOverlay({
         mod: MOD, kind: "popup", frame: "none", at: place.at, width: place.width, height: place.height,
         props: { ...props(), view: WINDOW_VIEW, place: place.card },
       });
+      view.opened = { at: openedAt, overlay };
     },
   };
 }

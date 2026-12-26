@@ -14,13 +14,15 @@ test("claude helper: bogus bin → exit 127", () => {
 });
 
 test("claude helper: skips banner and system events, prints the control_response line", () => {
-  const r = run("claude-usage.sh", { HERDR_USAGE_CLAUDE_BIN: FAKE });
+  const ownFake = join(mkdtempSync(join(tmpdir(), "ul-own-claude-")), "claude");
+  copyFileSync(FAKE, ownFake);
+  const r = run("claude-usage.sh", { HERDR_USAGE_CLAUDE_BIN: ownFake });
   assert.equal(r.status, 0);
   const msg = JSON.parse(r.stdout.trim());
   assert.equal(msg.type, "control_response");
   assert.equal(msg.response.request_id, "herdr-usage-limits");
   assert.ok(r.ms < 5000, `took ${r.ms} ms`);
-  assert.equal(alive("fake-cli/claude"), false, "fake CLI left running");
+  assert.equal(alive(ownFake), false, "fake CLI left running");
 });
 
 function assertGaveUpInTime(r, leftover, leftoverMessage) {
